@@ -10,15 +10,9 @@ def next_gw():
 
 
 def my_squad_ids():
-    """Last finished GW's picks, then apply accepted waivers/trades processed since (picks endpoint lags)."""
-    gw = api.current_gw()
-    ids = [p["element"] for p in api.entry_picks(MY_ENTRY_ID, gw)["picks"]]
-    tx = [t for t in api.transactions(LEAGUE_ID)["transactions"]
-          if t["entry"] == MY_ENTRY_ID and t["result"] == "a" and t["event"] > gw]
-    for t in sorted(tx, key=lambda t: t["added"]):
-        if t["element_out"] in ids:
-            ids[ids.index(t["element_out"])] = t["element_in"]
-    return ids
+    """Current squad = players the league's element-status says we own (reflects waivers, free agents AND trades;
+    the picks endpoint lags and transactions don't include manager-to-manager trades)."""
+    return [x["element"] for x in api.element_status(LEAGUE_ID)["element_status"] if x["owner"] == MY_ENTRY_ID]
 
 
 def owners():
