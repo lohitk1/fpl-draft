@@ -1,8 +1,7 @@
 name: fpl-notify
-# runs notify.py in the cloud
+# Retired: alerts now come from Supabase (supabase/). No schedule on purpose, to avoid duplicates.
+# Manual fallback only: pause the Supabase 'fpl-notify' cron job before running it.
 on:
-  schedule:
-    - cron: "*/20 * * * *"   # GitHub may delay this by several minutes
   workflow_dispatch:
     inputs:
       test:
