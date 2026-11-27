@@ -408,8 +408,6 @@ SETTLE_POLL = 600         # after the last match: check this often until the ful
 SETTLE_MAX = 12 * 3600    # ...but give up after this long
 WAIVER_POLL = 300         # after the waiver deadline: check this often until processing is done
 WAIVER_MAX = 3 * 3600
-CLOUD_EXIT_IF_IDLE_OVER = 45 * 60  # --cloud: if the next event is further away than this, exit
-CLOUD_MAX_RUN = 5 * 3600 + 30 * 60  # --cloud: hand over before GitHub's 6h job limit
 IDLE_RECHECK = 6 * 3600   # when idle, re-read the schedule at least this often (kickoffs can be moved)
 
 
@@ -470,11 +468,6 @@ def new_gw_state(gw, old):
             "_wr": old.get("_wr", []), "_news": old.get("_news", {})}
 
 
-def past_run_limit(started, until):
-    """Would a cloud run still be going at time `until` after its allowed length?"""
-    return until - started > CLOUD_MAX_RUN
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", action="store_true", help="send a test push and exit")
@@ -483,9 +476,7 @@ def main():
     ap.add_argument("--league", action="store_true")
     ap.add_argument("--no-toast", action="store_true")
     ap.add_argument("--interval", type=int, default=60)
-    ap.add_argument("--cloud", action="store_true", help="CI mode: exit instead of idling long; a scheduler restarts us")
     args = ap.parse_args()
-    started = time.time()
     args.replay_all = args.replay is not None
 
     if args.test:
@@ -523,11 +514,7 @@ def main():
             time.sleep(interval)
         else:
             print(f"[{time.strftime('%H:%M:%S')}] idle until {time.strftime('%a %H:%M', time.localtime(wake))} ({why})", flush=True)
-            if args.cloud and (wake - time.time() > CLOUD_EXIT_IF_IDLE_OVER or past_run_limit(started, wake)):
-                break  # nothing to do soon, or the wait would outlast the job: the next scheduled run picks it up
             idle_until(wake)
-        if args.cloud and past_run_limit(started, time.time()):
-            break  # stay under the 6h job limit; the next scheduled run continues
 
 
 if __name__ == "__main__":
