@@ -18,6 +18,8 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    env:
+      TZ: America/Los_Angeles   # times in alerts
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

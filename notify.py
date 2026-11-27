@@ -122,6 +122,14 @@ def watched(args, gw=None):
     return out
 
 
+def gw_squad(gw):
+    """The 15 players in your squad for this GW (picks exist once the deadline has passed); None if unavailable."""
+    try:
+        return {p["element"] for p in api.entry_picks(config.MY_ENTRY_ID, gw)["picks"]}
+    except Exception:
+        return None
+
+
 def pts_by_stat(e):
     """{stat: (points, value)} summed over this GW's fixtures, from the live point breakdown."""
     out = {}
@@ -140,18 +148,26 @@ LABEL = {
 }
 
 
-def check(gw, args, state, pl, prev_status):
+def check(gw, args, state, pl):
     live = api.get(f"event/{gw}/live", ttl=0)["elements"]
-    alerts = []
-    for pid, who in watched(args, gw).items():
+    alerts, catch_up = [], []
+    squad = None if args.replay else gw_squad(gw)
+    watch = watched(args, gw)
+    for pid, who in watch.items():
         e, p = live.get(str(pid)), pl.get(pid)
         if not e or not p:
             continue
         cur = {k: list(v) for k, v in pts_by_stat(e).items()}
         old = state.get(str(pid), {})
-        if str(pid) not in state and not args.replay:  # first time we see this player this GW: record silently, never replay history
-            state[str(pid)] = {k: list(v) for k, v in pts_by_stat(e).items()}
-            continue
+        if str(pid) not in state and not args.replay:  # first time we see this player this GW
+            if squad is None and not args.league:
+                continue  # can't tell yet whether they were in this GW's squad: try again next time
+            state[str(pid)] = cur
+            if pid in (squad or ()):  # in your squad for this GW, so these points were never reported: summarise once
+                scored = [f"{LABEL.get(k, k)} {pt:+d}" for k, (pt, _) in cur.items() if pt]
+                if scored:
+                    catch_up.append(f"{p['name']} {e['stats']['total_points']} pts ({', '.join(scored)})")
+            continue  # signed after the deadline: record silently, never replay history
         tag = p["name"] + ("" if who == "you" else f" ({who})")
         total = e["stats"]["total_points"]
         for k, (pt, val) in cur.items():
@@ -178,14 +194,17 @@ def check(gw, args, state, pl, prev_status):
             if k not in cur and opt:
                 alerts.append((f"\U0001F534 {-opt}  {tag}", f"{LABEL.get(k, k)} lost, now {total} pts"))
         state[str(pid)] = cur
-    for pid in watched(args, gw):
+    if catch_up:
+        alerts.insert(0, ("\u23EA Catch-up: points since the last check", "\n".join(catch_up)))
+    seen_news = state.setdefault("_news", {})  # saved with the state, so changes between runs are reported
+    for pid in watch:
         p = pl.get(pid)
         if not p:
             continue
-        c = (p["status"], p["news"])
-        if pid in prev_status and prev_status[pid] != c:
+        c = [p["status"], p["news"]]
+        if str(pid) in seen_news and seen_news[str(pid)] != c:
             alerts.append((f"\U0001F3E5 NEWS: {p['name']}", p["news"] or f"status {p['status']}"))
-        prev_status[pid] = c
+        seen_news[str(pid)] = c
     mm = my_match(gw)
     if mm and not args.league:
         tot = lambda ids: sum(live[str(i)]["stats"]["total_points"] for i in ids if str(i) in live)
@@ -193,15 +212,11 @@ def check(gw, args, state, pl, prev_status):
         diff = me - opp
         line = (f"You're winning {me}-{opp}" if diff > 0 else f"You're losing {me}-{opp}" if diff < 0 else f"Tied {me}-{opp}") + f" vs {mm[0]}"
         alerts = [(t, m + f"\n\U0001F19A {line}") if not t.startswith("\U0001F3E5") else (t, m) for t, m in alerts]
-        state["_score"] = [me, opp]
         fkey = f"_final{gw}"
         if mm[2]["finished"] and fkey not in state:
-            if "_score" in state and state.get("_seen_live"):
-                res = "WIN \U0001F3C6" if me > opp else ("LOSS" if me < opp else "DRAW")
-                alerts.append((f"\U0001F3C1 Full time: {res}", f"You {me} - {opp} {mm[0]}"))
+            res = "WIN \U0001F3C6" if me > opp else ("LOSS" if me < opp else "DRAW")
+            alerts.append((f"\U0001F3C1 Full time: {res}", f"You {me} - {opp} {mm[0]}"))
             state[fkey] = True
-        if not mm[2]["finished"]:
-            state["_seen_live"] = True
     return alerts
 
 
@@ -289,7 +304,9 @@ def lineup_check(state, pl):
             continue
         ts = datetime.fromisoformat(ev["deadline_time"].replace("Z", "+00:00")).timestamp()
         left = ts - now
-        if not (0 < left <= LINEUP_CHECK_LEAD) or ev["id"] in sent:
+        if left <= 0:  # deadline already passed but the gameweek isn't marked finished yet: look at the next one
+            continue
+        if left > LINEUP_CHECK_LEAD or ev["id"] in sent:
             return []
         sent.append(ev["id"])
         flags = injury_flags(pl, ev["id"])
@@ -447,6 +464,17 @@ def idle_until(ts):
         time.sleep(min(30, max(1, ts - time.time())))
 
 
+def new_gw_state(gw, old):
+    """Fresh per-gameweek state, keeping what must survive a gameweek change."""
+    return {"_gw": gw, "_rem": old.get("_rem", []), "_tx": old.get("_tx"), "_lc": old.get("_lc", []),
+            "_wr": old.get("_wr", []), "_news": old.get("_news", {})}
+
+
+def past_run_limit(started, until):
+    """Would a cloud run still be going at time `until` after its allowed length?"""
+    return until - started > CLOUD_MAX_RUN
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", action="store_true", help="send a test push and exit")
@@ -466,24 +494,20 @@ def main():
         return
     gw = args.replay or api.current_gw()
     state = {} if args.replay else (json.loads(STATE.read_text()) if STATE.exists() else {})
-    baseline = False
     if not args.replay and state.get("_gw") != gw:
-        state = {"_gw": gw, "_rem": state.get("_rem", []), "_tx": state.get("_tx"), "_lc": state.get("_lc", []), "_wr": state.get("_wr", [])}
-        baseline = True  # first run for this GW: record current points silently, alert only on changes
-    prev_status = {}
+        state = new_gw_state(gw, state)
     while True:
         try:
             if not args.replay:
                 cur = api.current_gw()  # bootstrap is disk-cached (10 min), so this is not an extra call every minute
-                if cur != gw:  # deadline passed, new gameweek is live: reset and baseline silently
-                    gw, state, baseline = cur, {"_gw": cur, "_rem": state.get("_rem", []), "_tx": state.get("_tx"), "_lc": state.get("_lc", []), "_wr": state.get("_wr", [])}, True
+                if cur != gw:  # deadline passed, new gameweek is live: start its points from zero
+                    gw, state = cur, new_gw_state(cur, state)
             pl = analysis.players()
-            for t, m in (reminders(state, pl) + kickoffs(state, pl, args) + waiver_results(state, pl) + lineup_check(state, pl) if not args.replay else []) + check(gw, args, state, pl, prev_status)[: (0 if baseline else None)]:
+            for t, m in (reminders(state, pl) + kickoffs(state, pl, args) + waiver_results(state, pl) + lineup_check(state, pl) if not args.replay else []) + check(gw, args, state, pl):
                 send(t, m, args)
             if not args.replay:
                 STATE.parent.mkdir(exist_ok=True)
                 STATE.write_text(json.dumps(state))
-            baseline = False
         except Exception as ex:
             if args.once or args.replay:
                 raise
@@ -499,10 +523,10 @@ def main():
             time.sleep(interval)
         else:
             print(f"[{time.strftime('%H:%M:%S')}] idle until {time.strftime('%a %H:%M', time.localtime(wake))} ({why})", flush=True)
-            if args.cloud and wake - time.time() > CLOUD_EXIT_IF_IDLE_OVER:
-                break  # nothing to do soon: end the job (free CI minutes); the next cron run picks it up
+            if args.cloud and (wake - time.time() > CLOUD_EXIT_IF_IDLE_OVER or past_run_limit(started, wake)):
+                break  # nothing to do soon, or the wait would outlast the job: the next scheduled run picks it up
             idle_until(wake)
-        if args.cloud and time.time() - started > CLOUD_MAX_RUN:
+        if args.cloud and past_run_limit(started, time.time()):
             break  # stay under the 6h job limit; the next scheduled run continues
 
 
