@@ -96,11 +96,15 @@ async function myMatch(src: Source, gw: number) {
   return null;
 }
 
-/** {stat: [points, value]} summed over this gameweek's fixtures. */
-function ptsByStat(e: any): Record<string, [number, number]> {
+/** These swing during a match, so they are only counted (and alerted) once that match is over. */
+const AT_FULL_TIME = ["clean_sheets", "bonus"];
+
+/** {stat: [points, value]} summed over this gameweek's fixtures. `over` holds the ids of finished fixtures. */
+function ptsByStat(e: any, over: Set<number>): Record<string, [number, number]> {
   const out: Record<string, [number, number]> = {};
   for (const fx of e.explain ?? []) {
     for (const row of fx[0]) {
+      if (AT_FULL_TIME.includes(row.stat) && !over.has(fx[1])) continue;
       const [p, v] = out[row.stat] ?? [0, 0];
       out[row.stat] = [p + row.points, v + row.value];
     }
@@ -111,7 +115,9 @@ function ptsByStat(e: any): Record<string, [number, number]> {
 const signed = (n: number) => (n > 0 ? `+${n}` : `${n}`);
 
 export async function check(gw: number, state: State, pl: Map<number, Player>, src: Source): Promise<Alert[]> {
-  const live = (await src.draft(`event/${gw}/live`)).elements;
+  const feed = await src.draft(`event/${gw}/live`);
+  const live = feed.elements;
+  const over = new Set<number>((feed.fixtures ?? []).filter((f: any) => f.finished || f.finished_provisional).map((f: any) => f.id));
   let alerts: Alert[] = [];
   const catchUp: string[] = [];
   const gwPicks = await picks(src, MY_ENTRY_ID, gw);
@@ -120,7 +126,7 @@ export async function check(gw: number, state: State, pl: Map<number, Player>, s
   for (const pid of watch) {
     const e = live[String(pid)], p = pl.get(pid);
     if (!e || !p) continue;
-    const cur = ptsByStat(e);
+    const cur = ptsByStat(e, over);
     const total = e.stats.total_points;
     if (!(String(pid) in state)) { // first time we see this player this gameweek
       if (!squad) continue; // can't tell yet whether they were in this gameweek's squad: try again next time
