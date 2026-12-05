@@ -231,13 +231,6 @@ export async function reminders(state: State, pl: Map<number, Player>, src: Sour
   return out;
 }
 
-const HYPE = [
-  "Fuck it, {sub} you're up. Go cook 🍳",
-  "Manager's a clown 🤡 but we've got {sub} waiting. Let's go 😤",
-  "No stress bro, {sub} off the bench is coming to save the day 🦸",
-  "Bench him all you want, {sub} is about to drop a masterclass 🔥",
-  "Their loss. {sub} gets the call, time to fucking eat 🍽️",
-];
 const MIN_FORMATION: Record<string, number> = { GK: 1, DEF: 3, MID: 2, FWD: 1 };
 
 /** Who an auto-sub would bring on for `out`: bench order, same keeper rule and minimum formation as FPL. */
@@ -280,7 +273,7 @@ export async function kickoffs(gw: number, state: State, pl: Map<number, Player>
     if (!mine.length) continue;
     const nm = (i: number) => pl.get(i)?.name ?? `#${i}`;
     for (const b of bench.filter(inFx)) if (!playedNow(b)) { (state._nostart ??= []).push(b); skip.add(b); }
-    const starting: string[] = [], notStarting: string[] = [], hype: string[] = [];
+    const starting: string[] = [], notStarting: string[] = [];
     for (const pid of mine.filter((i) => xi.has(i))) {
       if (playedNow(pid)) { starting.push(nm(pid)); continue; }
       (state._nostart ??= []).push(pid);
@@ -291,15 +284,13 @@ export async function kickoffs(gw: number, state: State, pl: Map<number, Player>
       cur.delete(pid);
       cur.add(sub);
       state._xi = [...cur];
-      notStarting.push(`${nm(pid)} → ${nm(sub)} in line`);
-      hype.push(HYPE[(state._hype = ((state._hype ?? gw) + 1) % HYPE.length)].replace("{sub}", nm(sub)));
+      notStarting.push(`${nm(pid)} (${nm(sub)} comes in if he doesn't get on)`);
     }
     const benchHere = mine.filter((i) => !xi.has(i)).map((i) => nm(i) + (playedNow(i) ? " (starting)" : ""));
     const lines = [
       starting.length ? `Starting: ${starting.join(", ")}` : "",
       notStarting.length ? `Not starting: ${notStarting.join(", ")}` : "",
       benchHere.length ? `Bench: ${benchHere.join(", ")}` : "",
-      ...hype,
     ].filter(Boolean);
     const when = fx.kickoff_time ? ` (${clock(ts(fx.kickoff_time))})` : "";
     out.push([`⚽ ${short.get(fx.team_h) ?? "?"} v ${short.get(fx.team_a) ?? "?"} kicked off${when}`, lines.join("\n")]);
