@@ -231,32 +231,6 @@ export async function reminders(state: State, pl: Map<number, Player>, src: Sour
   return out;
 }
 
-export async function kickoffs(state: State, pl: Map<number, Player>, src: Source, now: number): Promise<Alert[]> {
-  const sent: string[] = (state._ko ??= []);
-  const mineAll = (await mySquad(src)).map((i) => pl.get(i)).filter(Boolean) as Player[];
-  const short = new Map<number, string>([...pl.values()].map((p) => [p.teamId, p.team]));
-  const out: Alert[] = [];
-  for (const fx of await src.fixtures()) {
-    if (fx.finished || !fx.kickoff_time || fx.started) continue;
-    const t = ts(fx.kickoff_time), left = t - now, key = String(fx.id);
-    if (!(left > 0 && left <= KICKOFF_LEAD) || sent.includes(key)) continue;
-    sent.push(key);
-    const mine = [...mineAll.filter((p) => p.teamId === fx.team_h), ...mineAll.filter((p) => p.teamId === fx.team_a)];
-    if (!mine.length) continue;
-    const xi = new Set(await startingXi(src, MY_ENTRY_ID, fx.event));
-    const fmt = (l: Player[]) => l.map((p) => p.name + (p.status !== "a" ? " ⚠️" : "")).join(", ");
-    let msg: string;
-    if (xi.size) {
-      const start = mine.filter((p) => xi.has(p.id)), bench = mine.filter((p) => !xi.has(p.id));
-      msg = (start.length ? `In your 11: ${fmt(start)}` : "None of your 11") + (bench.length ? `\nBench: ${fmt(bench)}` : "");
-    } else {
-      msg = `You have: ${fmt(mine)} (XI not visible until the deadline)`;
-    }
-    out.push([`⚽ ${short.get(fx.team_h) ?? "?"} v ${short.get(fx.team_a) ?? "?"} starts ${clock(t)}`, msg]);
-  }
-  return out;
-}
-
 const HYPE = [
   "Fuck it, {sub} you're up. Go cook 🍳",
   "Manager's a clown 🤡 but we've got {sub} waiting. Let's go 😤",
@@ -278,48 +252,57 @@ function autoSub(out: number, xi: Set<number>, bench: number[], skip: Set<number
   return null;
 }
 
-/** After kickoff, once the live feed shows who is on the pitch: one alert per XI player who didn't start. */
-export async function benched(gw: number, state: State, pl: Map<number, Player>, src: Source): Promise<Alert[]> {
+/** Game-start alert, sent just after kickoff once the live feed shows who is on the pitch: who's starting, who isn't, and the auto-sub in line. */
+export async function kickoffs(gw: number, state: State, pl: Map<number, Player>, src: Source, now: number): Promise<Alert[]> {
   const gwPicks = await picks(src, MY_ENTRY_ID, gw);
   if (!gwPicks) return [];
   const feed = await src.draft(`event/${gw}/live`);
   const live = feed.elements;
-  const done: number[] = (state._st ??= []);
+  const done: number[] = (state._ko ??= []);
   const sorted = [...gwPicks].sort((a, b) => a.position - b.position);
   const xi = new Set<number>(sorted.filter((p) => p.position <= 11).map((p) => p.element));
   const bench = sorted.filter((p) => p.position > 11).map((p) => p.element);
   const skip = new Set<number>([...(state._subs ?? []), ...(state._nostart ?? [])]); // already promised, or didn't start themselves
   const cur = new Set<number>(state._xi ?? xi); // the XI after the auto-subs already promised
   const playedNow = (i: number) => (live[String(i)]?.stats.starts ?? 0) > 0 || (live[String(i)]?.stats.minutes ?? 0) > 0;
+  const short = new Map<number, string>([...pl.values()].map((p) => [p.teamId, p.team]));
   const out: Alert[] = [];
   for (const fx of feed.fixtures ?? []) {
     if (!fx.started || done.includes(fx.id)) continue;
+    if (fx.kickoff_time && now - ts(fx.kickoff_time) > LIVE_AFTER) { done.push(fx.id); continue; } // long over: too late to be useful
     const teams = [fx.team_h, fx.team_a];
     const inFx = (i: number) => teams.includes(pl.get(i)?.teamId ?? -1);
     // wait until the feed has caught up: someone from each side is on the pitch
     const fresh = teams.every((t) => [...pl.values()].some((p) => p.teamId === t && playedNow(p.id)));
     if (!fresh && !(fx.finished || fx.finished_provisional)) continue;
     done.push(fx.id);
+    const mine = sorted.map((p) => p.element).filter(inFx);
+    if (!mine.length) continue;
+    const nm = (i: number) => pl.get(i)?.name ?? `#${i}`;
     for (const b of bench.filter(inFx)) if (!playedNow(b)) { (state._nostart ??= []).push(b); skip.add(b); }
-    for (const pid of sorted.map((p) => p.element).filter((i) => xi.has(i) && inFx(i))) {
-      if (playedNow(pid)) continue;
-      const p = pl.get(pid)!;
+    const starting: string[] = [], notStarting: string[] = [], hype: string[] = [];
+    for (const pid of mine.filter((i) => xi.has(i))) {
+      if (playedNow(pid)) { starting.push(nm(pid)); continue; }
       (state._nostart ??= []).push(pid);
       const sub = autoSub(pid, cur, bench, skip, pl);
-      let msg: string;
-      if (sub !== null) {
-        skip.add(sub);
-        (state._subs ??= []).push(sub);
-        cur.delete(pid);
-        cur.add(sub);
-        state._xi = [...cur];
-        const s = pl.get(sub)!;
-        msg = HYPE[(state._hype = ((state._hype ?? gw) + 1) % HYPE.length)].replace("{sub}", s.name) + `\nAuto-sub in line: ${s.name} (${s.team} ${s.pos}), if ${p.name} doesn't come on and ${s.name} plays.`;
-      } else {
-        msg = `No valid auto-sub on the bench for him. Rest of the lads, pick up the slack 💪`;
-      }
-      out.push([`🪑 ${p.name} isn't starting (${p.team} ${p.pos})`, msg]);
+      if (sub === null) { notStarting.push(`${nm(pid)} (no valid auto-sub)`); continue; }
+      skip.add(sub);
+      (state._subs ??= []).push(sub);
+      cur.delete(pid);
+      cur.add(sub);
+      state._xi = [...cur];
+      notStarting.push(`${nm(pid)} → ${nm(sub)} in line`);
+      hype.push(HYPE[(state._hype = ((state._hype ?? gw) + 1) % HYPE.length)].replace("{sub}", nm(sub)));
     }
+    const benchHere = mine.filter((i) => !xi.has(i)).map((i) => nm(i) + (playedNow(i) ? " (starting)" : ""));
+    const lines = [
+      starting.length ? `Starting: ${starting.join(", ")}` : "",
+      notStarting.length ? `Not starting: ${notStarting.join(", ")}` : "",
+      benchHere.length ? `Bench: ${benchHere.join(", ")}` : "",
+      ...hype,
+    ].filter(Boolean);
+    const when = fx.kickoff_time ? ` (${clock(ts(fx.kickoff_time))})` : "";
+    out.push([`⚽ ${short.get(fx.team_h) ?? "?"} v ${short.get(fx.team_a) ?? "?"} kicked off${when}`, lines.join("\n")]);
   }
   return out;
 }
@@ -433,8 +416,7 @@ export async function runOnce(previous: State, now: number, fetcher: Fetcher) {
   const pl = await players(src);
   const alerts = [
     ...await reminders(state, pl, src, now),
-    ...await kickoffs(state, pl, src, now),
-    ...await benched(gw, state, pl, src),
+    ...await kickoffs(gw, state, pl, src, now),
     ...await waiverResults(state, pl, src, now),
     ...await lineupCheck(state, pl, src, now),
     ...await check(gw, state, pl, src),
