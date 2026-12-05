@@ -257,6 +257,73 @@ export async function kickoffs(state: State, pl: Map<number, Player>, src: Sourc
   return out;
 }
 
+const HYPE = [
+  "Fuck it, {sub} you're up. Go cook 🍳",
+  "Manager's a clown 🤡 but we've got {sub} waiting. Let's go 😤",
+  "No stress bro, {sub} off the bench is coming to save the day 🦸",
+  "Bench him all you want, {sub} is about to drop a masterclass 🔥",
+  "Their loss. {sub} gets the call, time to fucking eat 🍽️",
+];
+const MIN_FORMATION: Record<string, number> = { GK: 1, DEF: 3, MID: 2, FWD: 1 };
+
+/** Who an auto-sub would bring on for `out`: bench order, same keeper rule and minimum formation as FPL. */
+function autoSub(out: number, xi: Set<number>, bench: number[], skip: Set<number>, pl: Map<number, Player>): number | null {
+  const pos = (i: number) => pl.get(i)?.pos ?? "";
+  for (const b of bench) {
+    if (skip.has(b)) continue;
+    if ((pos(out) === "GK") !== (pos(b) === "GK")) continue;
+    const after = [...xi].filter((i) => i !== out).concat(b);
+    if (Object.entries(MIN_FORMATION).every(([k, n]) => after.filter((i) => pos(i) === k).length >= n)) return b;
+  }
+  return null;
+}
+
+/** After kickoff, once the live feed shows who is on the pitch: one alert per XI player who didn't start. */
+export async function benched(gw: number, state: State, pl: Map<number, Player>, src: Source): Promise<Alert[]> {
+  const gwPicks = await picks(src, MY_ENTRY_ID, gw);
+  if (!gwPicks) return [];
+  const feed = await src.draft(`event/${gw}/live`);
+  const live = feed.elements;
+  const done: number[] = (state._st ??= []);
+  const sorted = [...gwPicks].sort((a, b) => a.position - b.position);
+  const xi = new Set<number>(sorted.filter((p) => p.position <= 11).map((p) => p.element));
+  const bench = sorted.filter((p) => p.position > 11).map((p) => p.element);
+  const skip = new Set<number>([...(state._subs ?? []), ...(state._nostart ?? [])]); // already promised, or didn't start themselves
+  const cur = new Set<number>(state._xi ?? xi); // the XI after the auto-subs already promised
+  const playedNow = (i: number) => (live[String(i)]?.stats.starts ?? 0) > 0 || (live[String(i)]?.stats.minutes ?? 0) > 0;
+  const out: Alert[] = [];
+  for (const fx of feed.fixtures ?? []) {
+    if (!fx.started || done.includes(fx.id)) continue;
+    const teams = [fx.team_h, fx.team_a];
+    const inFx = (i: number) => teams.includes(pl.get(i)?.teamId ?? -1);
+    // wait until the feed has caught up: someone from each side is on the pitch
+    const fresh = teams.every((t) => [...pl.values()].some((p) => p.teamId === t && playedNow(p.id)));
+    if (!fresh && !(fx.finished || fx.finished_provisional)) continue;
+    done.push(fx.id);
+    for (const b of bench.filter(inFx)) if (!playedNow(b)) { (state._nostart ??= []).push(b); skip.add(b); }
+    for (const pid of sorted.map((p) => p.element).filter((i) => xi.has(i) && inFx(i))) {
+      if (playedNow(pid)) continue;
+      const p = pl.get(pid)!;
+      (state._nostart ??= []).push(pid);
+      const sub = autoSub(pid, cur, bench, skip, pl);
+      let msg: string;
+      if (sub !== null) {
+        skip.add(sub);
+        (state._subs ??= []).push(sub);
+        cur.delete(pid);
+        cur.add(sub);
+        state._xi = [...cur];
+        const s = pl.get(sub)!;
+        msg = HYPE[(state._hype = ((state._hype ?? gw) + 1) % HYPE.length)].replace("{sub}", s.name) + `\nAuto-sub in line: ${s.name} (${s.team} ${s.pos}), if ${p.name} doesn't come on and ${s.name} plays.`;
+      } else {
+        msg = `No valid auto-sub on the bench for him. Rest of the lads, pick up the slack 💪`;
+      }
+      out.push([`🪑 ${p.name} isn't starting (${p.team} ${p.pos})`, msg]);
+    }
+  }
+  return out;
+}
+
 /** Id of the most recent unfinished gameweek whose waiver deadline has passed. */
 async function lastWaiverEvent(src: Source, now: number): Promise<number | null> {
   let best: [number, number] | null = null;
@@ -367,6 +434,7 @@ export async function runOnce(previous: State, now: number, fetcher: Fetcher) {
   const alerts = [
     ...await reminders(state, pl, src, now),
     ...await kickoffs(state, pl, src, now),
+    ...await benched(gw, state, pl, src),
     ...await waiverResults(state, pl, src, now),
     ...await lineupCheck(state, pl, src, now),
     ...await check(gw, state, pl, src),
