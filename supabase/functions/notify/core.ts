@@ -147,17 +147,50 @@ function phi(x: number): number {
   return x >= 0 ? (1 + y) / 2 : (1 - y) / 2;
 }
 
-/** Expected points still to come, and their variance, for one side's XI. Uses FPL's own expected points (ep_this) scaled by minutes left. */
-async function remaining(xi: number[], gw: number, live: any, conf: (i: number) => number, pl: Map<number, Player>, src: Source): Promise<[number, number]> {
+/**
+ * Expected points still to come, and their variance, for one side. Per-player projections come from state._preds
+ * (uploaded each gameweek from the prediction model); otherwise the mean of FPL form and points per game.
+ * A starter who can't play (0% chance, or 0 minutes in a finished match) is replaced by the bench player an auto-sub would bring on.
+ */
+async function remaining(gwPicks: any[], gw: number, live: any, conf: (i: number) => number, pl: Map<number, Player>, src: Source, state: State): Promise<[number, number]> {
   const codes = new Map<number, number>((await src.bootstrap()).elements.map((e: any) => [e.id, e.code]));
-  const ep = new Map<number, number>((await src.mainBootstrap()).elements.map((e: any) => [e.code, Number(e.ep_this ?? 0)]));
+  const main = new Map<number, any>((await src.mainBootstrap()).elements.map((e: any) => [e.code, e]));
   const fxs = (await src.fixtures()).filter((f: any) => f.event === gw);
+  const preds: Record<string, number> | undefined = state._preds?.gw === gw ? state._preds.p : undefined;
+  const proj = (i: number) => {
+    if (preds && String(i) in preds) return preds[String(i)];
+    const m = main.get(codes.get(i) ?? -1);
+    return m ? (Number(m.form ?? 0) + Number(m.points_per_game ?? 0)) / 2 : 0;
+  };
+  const myFx = (i: number) => fxs.filter((f: any) => [f.team_h, f.team_a].includes(pl.get(i)?.teamId));
+  const mins = (i: number) => live[String(i)]?.stats.minutes ?? 0;
+  const out = (i: number) => {
+    const fx = myFx(i);
+    if (!fx.length) return true; // blank gameweek
+    if (mins(i) > 0) return false;
+    if (fx.every((f: any) => f.finished || f.finished_provisional)) return true;
+    return main.get(codes.get(i) ?? -1)?.chance_of_playing_this_round === 0;
+  };
+  const sorted = [...gwPicks].sort((a, b) => a.position - b.position);
+  const xi = new Set<number>(sorted.filter((p) => p.position <= 11).map((p) => p.element));
+  const bench = sorted.filter((p) => p.position > 11).map((p) => p.element);
+  const used = new Set<number>(bench.filter(out));
+  const side = new Set<number>(xi);
+  for (const i of [...xi]) {
+    if (!out(i)) continue;
+    const sub = autoSub(i, side, bench, used, pl);
+    if (sub === null) continue;
+    used.add(sub);
+    side.delete(i);
+    side.add(sub);
+  }
   let mean = 0, varr = 0;
-  for (const i of xi) {
+  for (const i of side) {
     const st = live[String(i)]?.stats ?? {};
-    mean += (st.total_points ?? 0) - conf(i); // provisional clean sheet / bonus not yet announced
-    const e = ep.get(codes.get(i) ?? -1) ?? 0;
-    for (const f of fxs.filter((f: any) => [f.team_h, f.team_a].includes(pl.get(i)?.teamId))) {
+    if (!xi.has(i)) mean += st.total_points ?? 0; // an auto-sub's points so far are not in the announced score
+    else mean += (st.total_points ?? 0) - conf(i); // provisional clean sheet / bonus not yet announced
+    const e = proj(i);
+    for (const f of myFx(i)) {
       if (f.finished || f.finished_provisional) continue;
       let frac = f.started ? Math.max(0, 90 - (f.minutes ?? 0)) / 90 : 1;
       if (f.started && (f.minutes ?? 0) >= 5 && !(st.minutes > 0)) frac *= 0.15; // not on the pitch: only a sub appearance left
@@ -177,7 +210,8 @@ export async function check(gw: number, state: State, pl: Map<number, Player>, s
   const squad = gwPicks && new Set<number>(gwPicks.map((p) => p.element));
   const myXi = new Set<number>((gwPicks ?? []).filter((p) => p.position <= 11).map((p) => p.element));
   const mm = await myMatch(src, gw);
-  const oppXi = mm ? await startingXi(src, mm.entry, gw) : [];
+  const oppPicks = mm ? (await picks(src, mm.entry, gw)) ?? [] : [];
+  const oppXi = oppPicks.filter((p) => p.position <= 11).map((p) => p.element);
   const conf = (i: number) => Object.values(ptsByStat(live[String(i)] ?? {}, over)).reduce((s, [pt]) => s + pt, 0);
   type Ev = { mine: boolean; pid: number; k: string; d: number; val: number; lost?: boolean };
   const evs: Ev[] = [];
@@ -223,8 +257,8 @@ export async function check(gw: number, state: State, pl: Map<number, Player>, s
   }
   let rem: [number, number, number, number] | null = null;
   if (mm) {
-    const [m1, v1] = await remaining([...myXi], gw, live, conf, pl, src);
-    const [m2, v2] = await remaining(oppXi, gw, live, conf, pl, src);
+    const [m1, v1] = await remaining(gwPicks ?? [], gw, live, conf, pl, src, state);
+    const [m2, v2] = await remaining(oppPicks, gw, live, conf, pl, src, state);
     rem = [m1, v1, m2, v2];
   }
   const scoreLine = () => {
@@ -497,7 +531,7 @@ export async function nextWake(gw: number, state: State, src: Source, now: numbe
 }
 
 export function newGwState(gw: number, old: State): State {
-  return { _gw: gw, _rem: old._rem ?? [], _tx: old._tx ?? null, _lc: old._lc ?? [], _wr: old._wr ?? [], _news: old._news ?? {}, outbox: old.outbox ?? [] };
+  return { _gw: gw, _rem: old._rem ?? [], _tx: old._tx ?? null, _lc: old._lc ?? [], _wr: old._wr ?? [], _news: old._news ?? {}, _preds: old._preds, outbox: old.outbox ?? [] };
 }
 
 /** One full check. Returns the new state and the alerts to send. Throws if the FPL API fails (state is then untouched). */
