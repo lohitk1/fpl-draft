@@ -54,6 +54,7 @@ function source(fetcher: Fetcher) {
     elementStatus: () => get(DRAFT + `league/${LEAGUE_ID}/element-status`),
     transactions: () => get(DRAFT + `draft/league/${LEAGUE_ID}/transactions`),
     fixtures: () => get(FIXTURES),
+    mainBootstrap: () => get("https://fantasy.premierleague.com/api/bootstrap-static/"),
   };
 }
 type Source = ReturnType<typeof source>;
@@ -114,69 +115,170 @@ function ptsByStat(e: any, over: Set<number>): Record<string, [number, number]> 
 
 const signed = (n: number) => (n > 0 ? `+${n}` : `${n}`);
 
+const pick = (l: string[]) => l[Math.floor(Math.random() * l.length)];
+
+/** Something to say about our own player's points, picked at random so it isn't the same every time. */
+const MINE: Record<string, string[]> = {
+  goals_scored: ["LET'S FUCKING GOOOOO ⚽🔥", "GET IN THERE YOU BEAUTY 😤", "SIUUUUU 🙌", "HE'S DONE IT AGAIN 🐐", "Absolute fucking cinema 🎬",
+    "WHAT A STRIKE, NET'S STILL SHAKING 💥", "Cold. Ice in the veins 🥶", "BALL DON'T LIE 🎯", "Scenes. Absolute scenes 🍾"],
+  assists: ["Bro's cooking 🧑‍🍳", "Served it on a silver platter 🍽️", "Playmaker shit 🪄", "Assist merchant strikes again 🅰️", "Vision of a fucking hawk 🦅"],
+  clean_sheets: ["🧱 Brick wall", "Nothing getting past this lot 🚫", "Shutout, lock it in 🔒", "Defence built like a fortress 🏰", "Clean as fuck 🧼"],
+  defensive_contribution: ["🦾 Doing the dirty work", "Tackles, blocks, the lot. Grafter 💪", "Unsung hero shit 🫡", "Bro's a fucking vacuum cleaner 🧹"],
+  bonus: ["💰 Free money", "Bonus bag secured 💸", "Ref's favourite today 🤑", "BPS king 👑"],
+  saves: ["Hands like glue 🧤", "Wall in goal 🧱", "Saving our asses 🙏"],
+  penalties_saved: ["PEN SAVED, ABSOLUTE HERO 🦸", "Guessed right, fucking legend 🧤🔥"],
+  yellow_cards: ["Calm down mate 🟨", "Booked, chill bro 😬", "Don't get sent off now 🙃"],
+  red_cards: ["🟥 Absolute clown", "Sent off?? Bro what 🤡", "Early shower, you muppet 🚿"],
+  own_goals: ["🤡 Bro shot himself", "Wrong fucking goal mate 🥅", "Scoring for the other team now?? 💀"],
+  penalties_missed: ["💀 Missed a pen", "Skied it into orbit 🚀", "Pen missed, unforgivable 😭"],
+  goals_conceded: ["Leaky as fuck 🚰", "Tighten up at the back 😤", "Defence on holiday 🏖️"],
+};
+/** For the opponent: grumbling when they gain, gloating when they lose points. */
+const THEIRS_UP: Record<string, string[]> = {
+  goals_scored: ["Fuck. 😒", "Ugh, who asked 🙄", "Lucky bastard 😤", "Of course he did 😑", "Shut up 🙄"],
+  _: ["Annoying 🙄", "Not ideal 😬", "Ugh 😒", "Whatever 😑"],
+};
+const THEIRS_DOWN = ["HAHAHA 😂", "Karma 😌", "Get fucked 🤣", "We take those 😂", "Love to see it 😌"];
+
+/** Standard normal CDF (Abramowitz-Stegun). */
+function phi(x: number): number {
+  const t = 1 / (1 + 0.3275911 * Math.abs(x) / Math.SQRT2);
+  const y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x / 2);
+  return x >= 0 ? (1 + y) / 2 : (1 - y) / 2;
+}
+
+/** Expected points still to come, and their variance, for one side's XI. Uses FPL's own expected points (ep_this) scaled by minutes left. */
+async function remaining(xi: number[], gw: number, live: any, conf: (i: number) => number, pl: Map<number, Player>, src: Source): Promise<[number, number]> {
+  const codes = new Map<number, number>((await src.bootstrap()).elements.map((e: any) => [e.id, e.code]));
+  const ep = new Map<number, number>((await src.mainBootstrap()).elements.map((e: any) => [e.code, Number(e.ep_this ?? 0)]));
+  const fxs = (await src.fixtures()).filter((f: any) => f.event === gw);
+  let mean = 0, varr = 0;
+  for (const i of xi) {
+    const st = live[String(i)]?.stats ?? {};
+    mean += (st.total_points ?? 0) - conf(i); // provisional clean sheet / bonus not yet announced
+    const e = ep.get(codes.get(i) ?? -1) ?? 0;
+    for (const f of fxs.filter((f: any) => [f.team_h, f.team_a].includes(pl.get(i)?.teamId))) {
+      if (f.finished || f.finished_provisional) continue;
+      let frac = f.started ? Math.max(0, 90 - (f.minutes ?? 0)) / 90 : 1;
+      if (f.started && (f.minutes ?? 0) >= 5 && !(st.minutes > 0)) frac *= 0.15; // not on the pitch: only a sub appearance left
+      mean += e * frac;
+      varr += 3 * e * frac;
+    }
+  }
+  return [mean, varr];
+}
+
 export async function check(gw: number, state: State, pl: Map<number, Player>, src: Source): Promise<Alert[]> {
   const feed = await src.draft(`event/${gw}/live`);
   const live = feed.elements;
   const over = new Set<number>((feed.fixtures ?? []).filter((f: any) => f.finished || f.finished_provisional).map((f: any) => f.id));
-  let alerts: Alert[] = [];
   const catchUp: string[] = [];
   const gwPicks = await picks(src, MY_ENTRY_ID, gw);
   const squad = gwPicks && new Set<number>(gwPicks.map((p) => p.element));
-  const watch = await mySquad(src);
-  for (const pid of watch) {
+  const myXi = new Set<number>((gwPicks ?? []).filter((p) => p.position <= 11).map((p) => p.element));
+  const mm = await myMatch(src, gw);
+  const oppXi = mm ? await startingXi(src, mm.entry, gw) : [];
+  const conf = (i: number) => Object.values(ptsByStat(live[String(i)] ?? {}, over)).reduce((s, [pt]) => s + pt, 0);
+  type Ev = { mine: boolean; pid: number; k: string; d: number; val: number; lost?: boolean };
+  const evs: Ev[] = [];
+  const watchMine = await mySquad(src);
+  const watch: [number, boolean][] = [...watchMine.map((i): [number, boolean] => [i, true]), ...oppXi.map((i): [number, boolean] => [i, false])];
+  for (const [pid, mine] of watch) {
     const e = live[String(pid)], p = pl.get(pid);
     if (!e || !p) continue;
     const cur = ptsByStat(e, over);
-    const total = e.stats.total_points;
-    if (!(String(pid) in state)) { // first time we see this player this gameweek
-      if (!squad) continue; // can't tell yet whether they were in this gameweek's squad: try again next time
-      state[String(pid)] = cur;
-      if (squad.has(pid)) { // these points were never reported: summarise once
+    if (mine && squad && !squad.has(pid)) continue; // signed after this gameweek's deadline: not part of it
+    const key = mine ? String(pid) : `o${pid}`;
+    if (!(key in state)) { // first time we see this player this gameweek
+      if (mine && !squad) continue; // can't tell yet whether they were in this gameweek's squad: try again next time
+      state[key] = cur;
+      if (mine && squad!.has(pid)) { // these points were never reported: summarise once
         const scored = Object.entries(cur).filter(([, [pt]]) => pt).map(([k, [pt]]) => `${LABEL[k] ?? k} ${signed(pt)}`);
-        if (scored.length) catchUp.push(`${p.name} ${total} pts (${scored.join(", ")})`);
+        if (scored.length) catchUp.push(`${p.name}${myXi.has(pid) ? "" : " (bench)"} ${conf(pid)} pts (${scored.join(", ")})`);
       }
-      continue; // signed after the deadline: record silently
+      continue;
     }
-    const old = state[String(pid)];
+    const old = state[key];
     for (const [k, [pt, val]] of Object.entries(cur)) {
-      const opt = old[k]?.[0] ?? 0;
-      const d = pt - opt;
+      const d = pt - (old[k]?.[0] ?? 0);
       if (d === 0) continue;
-      let what = LABEL[k] ?? k;
-      if (k === "minutes") {
-        what = pt >= 2 ? "60+ minutes" : "playing";
-        if (opt === 0 && d > 0 && (e.stats.starts ?? 0) === 0) what = "came off the bench";
-      }
-      if (k === "defensive_contribution") what = `defensive contribution reached (${val})`;
-      if (k === "goals_conceded") what = `conceded (${val} so far)`;
-      if (k === "bonus") what = `bonus (${val})`;
-      alerts.push([`${d > 0 ? "🟢" : "🔴"} ${signed(d)}  ${p.name}`, `${what}. ${p.team} ${p.pos}, now ${total} pts`]);
+      if (!mine && k === "minutes") continue; // their appearances are noise
+      evs.push({ mine, pid, k, d, val });
     }
     // points that vanished entirely (e.g. clean sheet lost): stat present before, gone now
     for (const [k, [opt]] of Object.entries(old) as [string, [number, number]][]) {
-      if (!(k in cur) && opt) alerts.push([`🔴 ${-opt}  ${p.name}`, `${LABEL[k] ?? k} lost, now ${total} pts`]);
+      if (!(k in cur) && opt) evs.push({ mine, pid, k, d: -opt, val: 0, lost: true });
     }
-    state[String(pid)] = cur;
+    state[key] = cur;
   }
-  if (catchUp.length) alerts.unshift(["⏪ Catch-up: points since the last check", catchUp.join("\n")]);
+  const alerts: Alert[] = [];
+  if (catchUp.length) alerts.push(["⏪ Catch-up: points since the last check", catchUp.join("\n")]);
+  // Scores count announced points only, and build up alert by alert from where they stood before this batch.
+  const counts = (ev: Ev) => (ev.mine ? myXi.has(ev.pid) : true);
+  let me = [...myXi].reduce((s, i) => s + conf(i), 0), opp = oppXi.reduce((s, i) => s + conf(i), 0);
+  const playerRun = new Map<number, number>();
+  for (const ev of evs) {
+    if (counts(ev)) ev.mine ? (me -= ev.d) : (opp -= ev.d);
+    playerRun.set(ev.pid, (playerRun.get(ev.pid) ?? conf(ev.pid)) - ev.d);
+  }
+  let rem: [number, number, number, number] | null = null;
+  if (mm) {
+    const [m1, v1] = await remaining([...myXi], gw, live, conf, pl, src);
+    const [m2, v2] = await remaining(oppXi, gw, live, conf, pl, src);
+    rem = [m1, v1, m2, v2];
+  }
+  const scoreLine = () => {
+    if (!mm || !rem) return "";
+    const mean = me - opp + rem[0] - rem[2], sd = Math.sqrt(rem[1] + rem[3]);
+    const win = sd < 1e-6 ? (mean > 0 ? 100 : 0) : Math.round(100 * (1 - phi((0.5 - mean) / sd)));
+    const prev: number | undefined = state._wp;
+    state._wp = win;
+    const arrow = prev === undefined || prev === win ? "" : ` (${win > prev ? "↑" : "↓"}${Math.abs(win - prev)})`;
+    const lead = me > opp ? `Winning ${me}-${opp}` : me < opp ? `Losing ${me}-${opp}` : `Tied ${me}-${opp}`;
+    return `\n🆚 ${lead} vs ${mm.name} · Win ${win}%${arrow}`;
+  };
+  for (const ev of evs) {
+    const p = pl.get(ev.pid)!, e = live[String(ev.pid)];
+    if (counts(ev)) ev.mine ? (me += ev.d) : (opp += ev.d);
+    const now = (playerRun.get(ev.pid) ?? 0) + ev.d;
+    playerRun.set(ev.pid, now);
+    let what = LABEL[ev.k] ?? ev.k;
+    if (ev.lost) what = `${what} lost`;
+    else if (ev.k === "minutes") {
+      what = ev.val >= 60 ? "60+ minutes" : "playing";
+      if (ev.d > 0 && (e?.stats.starts ?? 0) === 0 && ev.val < 60) what = "came off the bench";
+    } else if (ev.k === "defensive_contribution") what = `defensive contribution reached (${ev.val})`;
+    else if (ev.k === "goals_conceded") what = `conceded (${ev.val} so far)`;
+    else if (ev.k === "bonus") what = `bonus (${ev.val})`;
+    else if (ev.k === "saves") what = `saves (${ev.val})`;
+    let title: string, say = "";
+    if (ev.mine && myXi.has(ev.pid)) {
+      title = `${ev.d > 0 ? "🟢" : "🔴"} ${signed(ev.d)}  ${p.name}`;
+      if (!ev.lost && MINE[ev.k]) say = pick(MINE[ev.k]);
+    } else if (ev.mine) {
+      title = `⚪ ${signed(ev.d)}  ${p.name} (bench)`;
+      what += ", not counting";
+    } else {
+      title = `${ev.d > 0 ? "👿" : "😂"} ${signed(ev.d)}  ${p.name} (${mm?.name ?? "them"})`;
+      say = ev.d > 0 ? pick(THEIRS_UP[ev.k] ?? THEIRS_UP._) : pick(THEIRS_DOWN);
+    }
+    alerts.push([title, `${what}. ${p.team} ${p.pos}, now ${now} pts${say ? "\n" + say : ""}${scoreLine()}`]);
+  }
   const seenNews = (state._news ??= {});
-  for (const pid of watch) {
+  for (const pid of watchMine) {
     const p = pl.get(pid);
     if (!p) continue;
     const before = seenNews[String(pid)];
     if (before && (before[0] !== p.status || before[1] !== p.news)) alerts.push([`🏥 NEWS: ${p.name}`, p.news || `status ${p.status}`]);
     seenNews[String(pid)] = [p.status, p.news];
   }
-  const mm = await myMatch(src, gw);
   if (mm) {
-    const total = (ids: number[]) => ids.reduce((s, i) => s + (live[String(i)]?.stats.total_points ?? 0), 0);
-    const me = total(await startingXi(src, MY_ENTRY_ID, gw)), opp = total(await startingXi(src, mm.entry, gw));
-    const line = (me > opp ? `You're winning ${me}-${opp}` : me < opp ? `You're losing ${me}-${opp}` : `Tied ${me}-${opp}`) + ` vs ${mm.name}`;
-    alerts = alerts.map(([t, m]) => (t.startsWith("🏥") ? [t, m] : [t, `${m}\n🆚 ${line}`]));
     const fkey = `_final${gw}`;
     if (mm.match.finished && !(fkey in state)) {
-      const res = me > opp ? "WIN 🏆" : me < opp ? "LOSS" : "DRAW";
-      alerts.push([`🏁 Full time: ${res}`, `You ${me} - ${opp} ${mm.name}`]);
+      const total = (ids: number[]) => ids.reduce((s, i) => s + (live[String(i)]?.stats.total_points ?? 0), 0);
+      const a = total([...myXi]), b = total(oppXi);
+      const res = a > b ? "WIN 🏆" : a < b ? "LOSS" : "DRAW";
+      alerts.push([`🏁 Full time: ${res}`, `You ${a} - ${b} ${mm.name}`]);
       state[fkey] = true;
     }
   }
