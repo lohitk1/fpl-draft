@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Runs ../../fpl.py against Saurabh's league instead of ours. Same commands: weekly, squad, lineup, waivers, players, fixtures, league, history, trades.
+export FPL_LEAGUE_ID=16242        # ISU-Fantasy Premier League VII
+export FPL_ENTRY_ID=82376         # Here We Thiago (Saurabh)
+export FPL_LEAGUE_ENTRY=82565
+exec python3 "$(dirname "$0")/../../fpl.py" "$@"
