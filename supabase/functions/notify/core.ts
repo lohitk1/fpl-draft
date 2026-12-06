@@ -298,12 +298,16 @@ export async function check(gw: number, state: State, pl: Map<number, Player>, s
     }
     alerts.push([title, `${what}. ${p.team} ${p.pos}, now ${now} pts${say ? "\n" + say : ""}${scoreLine()}`]);
   }
+  const STATUS: Record<string, string> = { a: "available", d: "doubtful", i: "injured", s: "suspended", u: "unavailable", n: "not in squad" };
   const seenNews = (state._news ??= {});
   for (const pid of watchMine) {
     const p = pl.get(pid);
     if (!p) continue;
     const before = seenNews[String(pid)];
-    if (before && (before[0] !== p.status || before[1] !== p.news)) alerts.push([`🏥 NEWS: ${p.name}`, p.news || `status ${p.status}`]);
+    if (before && (before[0] !== p.status || before[1] !== p.news)) {
+      if (p.status === "a" && !p.news) alerts.push([`✅ CLEARED: ${p.name}`, `Injury/doubt flag removed, fully available again (was ${STATUS[before[0]] ?? before[0]}${before[1] ? `: ${before[1]}` : ""})`]);
+      else alerts.push([`🏥 NEWS: ${p.name}`, `${STATUS[p.status] ?? p.status}${p.news ? ` · ${p.news}` : ""}`]);
+    }
     seenNews[String(pid)] = [p.status, p.news];
   }
   if (mm) {
