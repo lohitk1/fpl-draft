@@ -5,6 +5,7 @@ The page embeds every player's projection (all upcoming GWs) as JSON, so no brow
   predicted_points        = points if the player STARTS ("assume starting" toggle ON)
   predicted_points_start  = predicted_points * start probability (toggle OFF, the site's default view)
 These are standard FPL points, NOT this league's draft scoring. Use as a relative ranking only.
+Output: data/pundit/gw<first>_<date>/gw<N>.csv per gameweek.
 Usage: ./pundit.py [first_gw] [n_gameweeks]   (default: upcoming GW, 5 gameweeks)
 """
 import csv, json, re, sys, urllib.request, datetime, pathlib
@@ -70,15 +71,17 @@ def main():
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 5
     boot = json.loads(get("https://draft.premierleague.com/api/bootstrap-static"))
     by_code = {e["code"]: e["id"] for e in boot["elements"]}
-    OUT.mkdir(parents=True, exist_ok=True)
+    # one folder per run, named by the upcoming GW and today's date, so reruns never overwrite old analyses
+    snap = OUT / f"gw{first}_{datetime.date.today().isoformat()}"
+    snap.mkdir(parents=True, exist_ok=True)
     for gw in [g for g in gws if g >= first][:n]:
         out = build(rows, gw, by_code)
-        f = OUT / f"gw{gw}.csv"
+        f = snap / f"gw{gw}.csv"
         with open(f, "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(out[0]))
             w.writeheader(); w.writerows(out)
         print(f"GW{gw}: {len(out)} players -> {f}")
-    (OUT / "all_horizons.json").write_text(json.dumps(
+    (snap / "all_horizons.json").write_text(json.dumps(
         {"fetched": datetime.datetime.utcnow().isoformat() + "Z", "rows": rows}))
 
 
