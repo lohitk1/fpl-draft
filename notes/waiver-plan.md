@@ -5,25 +5,25 @@ _Last updated: 7 Dec 2026 (after GW14)_
 ## GW15 claims (deadline Fri 11 Dec 2026, 13:30 UK)
 We're last, so we have the #1 priority. Waivers run in rounds: only claim 1 is guaranteed.
 
-Final plan, based on the GW15 average of three models (abrar, AIrsenal, OpenFPL):
+Final plan (Robertson first by choice; the others are ordered by the GW15 average of three models: abrar, AIrsenal, OpenFPL):
 
 | # | In | Out | GW15 gain | Why |
 |---|---|---|---|---|
-| 1 | **Hume** (SUN DEF) | Smith | about +0.6 | The only free defender who plays on the wing. All three models agree (+3 over GW15–19 too). |
-| 2 | **Yeremy Pino** (CRY MID) | Rayan | about +0.4 | Nailed 10. Rayan is away to Arsenal; re-claim Rayan in GW16. |
-| 3 | **N. Williams** (NFO DEF) | Kadıoğlu | about +0.35 | Brighton's clean sheets are lucky; Williams is nailed. |
+| 1 | **Robertson** (TOT DEF) | Pau Torres | about +0.1 | Guaranteed. Best chance-creating defender in the league; Spurs' clean sheets are genuine. A long-term hold, not a one-week pick. |
+| 2 | **Hume** (SUN DEF) | Smith | about +0.6 | The only free defender who plays on the wing. All three models agree (+3 over GW15–19). |
+| 3 | **Yeremy Pino** (CRY MID) | Rayan | about +0.4 | Nailed 10. Rayan is away to Arsenal; re-claim Rayan in GW16. |
+| 4 | **N. Williams** (NFO DEF) | Kadıoğlu | about +0.35 | Brighton's clean sheets are lucky; Williams is nailed. |
 
-**Robertson:** dropped for GW15 (+0.1 over Pau). The models split on him over 5 GWs (abrar +0.4, AIrsenal −2.8, OpenFPL +3.0).
-He's a long-term option if Spurs' minutes and fixtures settle.
+Over 5 GWs the models split on Robertson (abrar +0.4, AIrsenal −2.8, OpenFPL +3.0).
 
 **Before the deadline (Thu):** check predicted line-ups. Hume should be on the right wing (Meunier is suspended), and Eze and Madueke should start (Saka is out).
 
 **Provisional GW15 XI (4-5-1, three-model average):**
 - GK: Kinsky
-- DEF: Hume, N. Williams, Ajer, Elvedi
+- DEF: Robertson, Hume, N. Williams, Ajer
 - MID: Bruno, Rudoni, Madueke, Yeremy, Eze
 - FWD: McBurnie
-- Bench: Kelleher, Jesus, Marmoush (Jesus and Elvedi are tied for the last spot)
+- Bench: Kelleher, Elvedi, Jesus, Marmoush (if a claim fails, the player it would have replaced starts instead)
 
 ## GW16: GET RAYAN BACK
 Use the #1 claim to re-sign **Rayan** (BOU MID). He's on the wing in all 14 starts. He's only scoring 2.9 pts per game, but
