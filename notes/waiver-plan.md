@@ -47,6 +47,16 @@ Final plan (agreed 9 Dec, using the Fantasy Football Pundit predictions in `data
 Use the #1 claim to re-sign **Rayan** (BOU MID) and drop Yeremy/Enciso. Pundit has Rayan at 4.5 for GW16 (Coventry at home), and 18.7 over GW15–19, ahead of both.
 Drop whichever Arsenal winger (Eze/Madueke) loses his place to Saka. Pundit has Eze lowest of our mids over GW15–19 (17.6).
 
+**GW16 XI: LOCKED (4-5-1)**
+- DEF: Kadıoğlu IPS (H), Ajer NEW (H), Elvedi FUL (H), Smith COV (H)
+- MID: Bruno @ARS, Rudoni @BOU, Madueke MUN (H), Eze MUN (H), Rayan COV (H)
+- FWD: Jesus EVE (H)
+- Bench: McBurnie @MCI (first), Marmoush @LIV, Robertson @LIV. GK: Kelleher NEW (H) or Kinsky @LIV, our call.
+- Smith, McBurnie and Jesus were all about 3.0 across the models. Smith is in because COV have the 2nd-worst attack.
+- Clean-sheet odds (our xG model): BOU 45% (best in the league), LEE 40%, BHA 38%, BRE 30%, TOT 25%.
+  The only free defenders on 40%+ teams are Khusanov (MCI, rotation risk, Pundit 2.9) and Gudmundsson (LEE, 1.7).
+  Neither would start over our four, so no Robertson swap this week.
+
 **Saka:** thigh injury, FPL expects him back 20 Dec (GW16 day). Likely only bench minutes in GW16; probably back in the XI GW17–18.
 
 ## Hume dossier
