@@ -10,8 +10,8 @@ Final plan (agreed 9 Dec, using the Fantasy Football Pundit predictions in `data
 | # | In | Out | Why |
 |---|---|---|---|
 | 1 | **Robertson** (TOT DEF) | Pau Torres | Guaranteed. Signed for after GW19: he's the last starting Spurs defender left, and Spurs have the 2nd-best defence (xGC). Pau is our weakest defender (Pundit GW15–19: 9.1) and Aston Villa still have Maatsen and Cash free. |
-| 2 | **Enciso** (IPS MID) | Rayan | Nailed (14/14 starts). Pundit GW15: 4.3 vs 2.9. Level with Rayan over GW15–19 (18.6 vs 18.7), so this is a permanent swap. |
-| 3 | Anthony (BRE MID) | Rayan | Backup if Enciso is taken. Best free mid over 5 GWs (20.0), but only 9 starts and often subbed off. |
+| 2 | **Yeremy Pino** (CRY MID) | Rayan | **GW15 rental only.** Rayan is away at Arsenal (Pundit 2.9). Yeremy plays MUN at home. Pundit has Enciso a bit higher this week (4.3 vs 3.6); the other three models had Yeremy slightly ahead. |
+| 3 | Enciso (IPS MID) | Rayan | Backup, GW15 only. Goes through only if Yeremy is taken. |
 
 **Keeping defenders who are the last of their club:**
 
@@ -24,25 +24,25 @@ Final plan (agreed 9 Dec, using the Fantasy Football Pundit predictions in `data
 
 **Not claiming:**
 - **Hume:** no slot. Pau was the only defender worth dropping and Robertson takes that spot. Sunderland still have O'Nien, Danso and Reinildo free, so we can revisit.
-- **Yeremy:** Pundit has him below Rayan over 5 GWs (17.1 vs 18.7).
+- **Anthony (BRE):** only 9 starts, often subbed off.
+- **Yeremy/Enciso long-term:** no. Both are below Rayan over GW15–19.
 - **N. Williams:** Forest still have Jair Cunha free.
 - **Caicedo / other DMs:** Caicedo's 4.68 pts per 90 is one 16-pt haul; he averaged about 2.6 before it.
 - **Trade offer (Isidor + Barcola for Rudoni + Marmoush): declined.** Isidor only starts while Brobbey is injured, and Barcola is suspended until 19 Dec and gets rotated.
 
 **Robertson's fixtures:** HUL away in GW15, then LIV, BOU, BHA and MCI. Pundit's lowest defender for GW15–19 (8.6). He's a hold for after GW19.
 
-**Before the deadline (Thu):** check predicted line-ups. Eze and Madueke should start (Saka is out), and Enciso should start for Ipswich.
+**Before the deadline (Thu):** check predicted line-ups. Eze and Madueke should start (Saka is out), and Yeremy should start for Palace.
 
 **Provisional GW15 XI (3-5-2, Pundit):**
 - GK: Kinsky
 - DEF: Kadıoğlu, Ajer, Robertson
-- MID: Bruno, Rudoni, Madueke, Enciso, Eze
+- MID: Bruno, Rudoni, Madueke, Yeremy, Eze
 - FWD: McBurnie, Marmoush
-- Bench: Kelleher, Jesus, Elvedi, Smith (if the Enciso claim fails, Rayan starts)
+- Bench: Kelleher, Jesus, Elvedi, Smith (if the Yeremy and Enciso claims both fail, Rayan starts)
 
-## GW16
-No need to re-claim Rayan: swapping him for Enciso is permanent. Use the #1 claim on whoever Pundit rates best that week.
-Options: Hume or O'Nien (SUN) if a defender slot opens; Kudus (TOT) or Anthony (BRE) for a midfield slot.
+## GW16: GET RAYAN BACK
+Use the #1 claim to re-sign **Rayan** (BOU MID) and drop Yeremy/Enciso. Pundit has Rayan at 4.5 for GW16 (Coventry at home), and 18.7 over GW15–19, ahead of both.
 Drop whichever Arsenal winger (Eze/Madueke) loses his place to Saka. Pundit has Eze lowest of our mids over GW15–19 (17.6).
 
 **Saka:** thigh injury, FPL expects him back 20 Dec (GW16 day). Likely only bench minutes in GW16; probably back in the XI GW17–18.
