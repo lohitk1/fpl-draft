@@ -25,10 +25,10 @@ Final plan (agreed 9 Dec):
 
 **Provisional GW15 XI (4-5-1, three-model average):**
 - GK: Kinsky
-- DEF: Robertson, Hume, Ajer, Elvedi
+- DEF: Robertson, Hume, Kadıoğlu, Ajer
 - MID: Bruno, Rudoni, Madueke, Yeremy, Eze
 - FWD: McBurnie
-- Bench: Kelleher, Kadıoğlu, Jesus, Marmoush (if a claim fails, the player it would have replaced starts instead)
+- Bench: Kelleher, Elvedi (@LIV), Jesus, Marmoush (if a claim fails, the player it would have replaced starts instead)
 
 ## GW16: GET RAYAN BACK
 Use the #1 claim to re-sign **Rayan** (BOU MID). He's on the wing in all 14 starts. He's only scoring 2.9 pts per game, but
