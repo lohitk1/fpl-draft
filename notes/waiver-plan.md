@@ -57,6 +57,13 @@ Drop whichever Arsenal winger (Eze/Madueke) loses his place to Saka. Pundit has 
   The only free defenders on 40%+ teams are Khusanov (MCI, rotation risk, Pundit 2.9) and Gudmundsson (LEE, 1.7).
   Neither would start over our four, so no Robertson swap this week.
 
+**GW17 XI: LOCKED (3-5-2)**
+- DEF: Ajer @IPS, Elvedi @AVL, Kadıoğlu @FUL
+- MID: Bruno NFO (H), Madueke @CRY, Rudoni CHE (H), Eze @CRY, Rayan @TOT
+- FWD: McBurnie LIV (H), Jesus @MUN
+- Bench: Smith @TOT, Robertson BOU (H), Marmoush BOU (H)
+- Smith is our lowest-rated defender in all four models: about 31% clean-sheet chance, and no other points.
+
 **Saka:** thigh injury, FPL expects him back 20 Dec (GW16 day). Likely only bench minutes in GW16; probably back in the XI GW17–18.
 
 ## Hume dossier
