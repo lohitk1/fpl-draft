@@ -34,12 +34,14 @@ Final plan (agreed 9 Dec, using the Fantasy Football Pundit predictions in `data
 
 **Before the deadline (Thu):** check predicted line-ups. Eze and Madueke should start (Saka is out), and Yeremy should start for Palace.
 
-**Provisional GW15 XI (3-5-2, Pundit):**
-- GK: Kinsky
-- DEF: Kadıoğlu, Ajer, Robertson
-- MID: Bruno, Rudoni, Madueke, Yeremy, Eze
-- FWD: McBurnie, Marmoush
-- Bench: Kelleher, Jesus, Elvedi, Smith (if the Yeremy and Enciso claims both fail, Rayan starts)
+**GW15 XI: LOCKED (3-5-2)**
+- GK: Kinsky @HUL
+- DEF: Kadıoğlu EVE (H), Ajer @FUL, Robertson @HUL
+- MID: Bruno @CRY, Rudoni AVL (H), Madueke BOU (H), Yeremy MUN (H), Eze BOU (H)
+- FWD: McBurnie TOT (H), Jesus @SUN
+- Bench: Kelleher; Marmoush @HUL, Elvedi @LIV, Smith @ARS
+- McBurnie: our own three models average about 3.5 (FPL's 7.8 is just his form). Still our best forward.
+- Marmoush is benched for minutes risk. If he's confirmed starting at Hull, Pundit has him above Jesus (3.9 vs 3.3).
 
 ## GW16: GET RAYAN BACK
 Use the #1 claim to re-sign **Rayan** (BOU MID) and drop Yeremy/Enciso. Pundit has Rayan at 4.5 for GW16 (Coventry at home), and 18.7 over GW15–19, ahead of both.
