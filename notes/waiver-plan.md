@@ -1,29 +1,34 @@
 # Waiver plan (Parado No Bailão)
 
-_Last updated: 7 Dec 2026 (after GW14)_
+_Last updated: 9 Dec 2026 (before GW15)_
 
 ## GW15 claims (deadline Fri 11 Dec 2026, 13:30 UK)
 We're last, so we have the #1 priority. Waivers run in rounds: only claim 1 is guaranteed.
 
-Final plan (Robertson first by choice; the others are ordered by the GW15 average of three models: abrar, AIrsenal, OpenFPL):
+Final plan (agreed 9 Dec):
 
-| # | In | Out | GW15 gain | Why |
-|---|---|---|---|---|
-| 1 | **Robertson** (TOT DEF) | Pau Torres | about +0.1 | Guaranteed. Best chance-creating defender in the league; Spurs' clean sheets are genuine. A long-term hold, not a one-week pick. |
-| 2 | **Hume** (SUN DEF) | Smith | about +0.6 | The only free defender who plays on the wing. All three models agree (+3 over GW15–19). |
-| 3 | **Yeremy Pino** (CRY MID) | Rayan | about +0.4 | Nailed 10. Rayan is away to Arsenal; re-claim Rayan in GW16. |
-| 4 | **N. Williams** (NFO DEF) | Kadıoğlu | about +0.35 | Brighton's clean sheets are lucky; Williams is nailed. |
+| # | In | Out | Why |
+|---|---|---|---|
+| 1 | **Robertson** (TOT DEF) | Pau Torres | Guaranteed. Best chance-creating defender in the league; a long-term hold. |
+| 2 | **Yeremy Pino** (CRY MID) | Rayan | Nailed 10. Re-claim Rayan in GW16. |
+| 3 | Enciso (IPS MID) | Rayan | Backup: only goes through if Yeremy is taken. |
+| 4 | **Hume** (SUN DEF) | Smith | Plays on the wing while Meunier is suspended. GW15 is Smith's worst week (@ARS) and Hume's best (NFO at home). All three models had Hume about +3 over GW15–19. |
 
-Over 5 GWs the models split on Robertson (abrar +0.4, AIrsenal −2.8, OpenFPL +3.0).
+**Not claiming:**
+- **N. Williams:** keep Kadıoğlu. Brighton have kept 9 clean sheets in 14, with EVE, IPS, FUL and TOT next. Forest have kept 2 in 14.
+- **Caicedo / other DMs:** Caicedo's 4.68 pts per 90 is one 16-pt haul; he averaged about 2.6 before it.
+- **Trade offer (Isidor + Barcola for Rudoni + Marmoush): declined.** Isidor only starts while Brobbey is injured, and Barcola is suspended until 19 Dec and gets rotated.
+
+**Robertson's fixtures:** HUL away in GW15, then LIV, BOU, BHA and MCI. Few clean sheets likely, so he needs assists.
 
 **Before the deadline (Thu):** check predicted line-ups. Hume should be on the right wing (Meunier is suspended), and Eze and Madueke should start (Saka is out).
 
 **Provisional GW15 XI (4-5-1, three-model average):**
 - GK: Kinsky
-- DEF: Robertson, Hume, N. Williams, Ajer
+- DEF: Robertson, Hume, Ajer, Elvedi
 - MID: Bruno, Rudoni, Madueke, Yeremy, Eze
 - FWD: McBurnie
-- Bench: Kelleher, Elvedi, Jesus, Marmoush (if a claim fails, the player it would have replaced starts instead)
+- Bench: Kelleher, Kadıoğlu, Jesus, Marmoush (if a claim fails, the player it would have replaced starts instead)
 
 ## GW16: GET RAYAN BACK
 Use the #1 claim to re-sign **Rayan** (BOU MID). He's on the wing in all 14 starts. He's only scoring 2.9 pts per game, but
