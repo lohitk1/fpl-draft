@@ -10,8 +10,9 @@ Final plan (agreed 9 Dec, using the Fantasy Football Pundit predictions in `data
 | # | In | Out | Why |
 |---|---|---|---|
 | 1 | **Robertson** (TOT DEF) | Pau Torres | Guaranteed. Signed for after GW19: he's the last starting Spurs defender left, and Spurs have the 2nd-best defence (xGC). Pau is our weakest defender (Pundit GW15–19: 9.1) and Aston Villa still have Maatsen and Cash free. |
-| 2 | **Yeremy Pino** (CRY MID) | Rayan | **GW15 rental only.** Rayan is away at Arsenal (Pundit 2.9). Yeremy plays MUN at home. Pundit has Enciso a bit higher this week (4.3 vs 3.6); the other three models had Yeremy slightly ahead. |
-| 3 | Enciso (IPS MID) | Rayan | Backup, GW15 only. Goes through only if Yeremy is taken. |
+| 2 | **Hinshelwood** (BHA MID) | Rayan | **GW15 rental, on the user's call that he starts** (added 10 Dec). If he starts, Pundit has him at 5.7 vs EVE (H), the best option. 3 goals in 270 min, about 0.9 expected goal involvements per 90. Risk: only 2 starts in 14, Pundit gives him a 60% start chance, and one site lists him as injured. Re-check after Brighton's Friday press conference, before 13:30. |
+| 3 | Yeremy Pino (CRY MID) | Rayan | Backup, GW15 only. Goes through only if Hinshelwood is taken. MUN at home (Pundit 4.5 if he starts). |
+| 4 | Enciso (IPS MID) | Rayan | Second backup, GW15 only. NEW at home (5.4 if he starts). |
 
 **Keeping defenders who are the last of their club:**
 
@@ -32,19 +33,19 @@ Final plan (agreed 9 Dec, using the Fantasy Football Pundit predictions in `data
 
 **Robertson's fixtures:** HUL away in GW15, then LIV, BOU, BHA and MCI. Pundit's lowest defender for GW15–19 (8.6). He's a hold for after GW19.
 
-**Before the deadline (Thu):** check predicted line-ups. Eze and Madueke should start (Saka is out), and Yeremy should start for Palace.
+**Before the deadline (Thu):** check predicted line-ups. Eze and Madueke should start (Saka is out), and Hinshelwood should start for Brighton (check the Friday press conference before 13:30).
 
 **GW15 XI: LOCKED (3-5-2)**
 - GK: Kinsky @HUL
 - DEF: Kadıoğlu EVE (H), Ajer @FUL, Robertson @HUL
-- MID: Bruno @CRY, Rudoni AVL (H), Madueke BOU (H), Yeremy MUN (H), Eze BOU (H)
+- MID: Bruno @CRY, Rudoni AVL (H), Madueke BOU (H), Hinshelwood EVE (H) (or Yeremy/Enciso, whichever claim goes through), Eze BOU (H)
 - FWD: McBurnie TOT (H), Jesus @SUN
 - Bench: Kelleher; Marmoush @HUL, Elvedi @LIV, Smith @ARS
 - McBurnie: our own three models average about 3.5 (FPL's 7.8 is just his form). Still our best forward.
 - Marmoush is benched for minutes risk. If he's confirmed starting at Hull, Pundit has him above Jesus (3.9 vs 3.3).
 
 ## GW16: GET RAYAN BACK
-Use the #1 claim to re-sign **Rayan** (BOU MID) and drop Yeremy/Enciso. Pundit has Rayan at 4.5 for GW16 (Coventry at home), and 18.7 over GW15–19, ahead of both.
+Use the #1 claim to re-sign **Rayan** (BOU MID) and drop whichever rental came in (Hinshelwood/Yeremy/Enciso). Pundit has Rayan at 4.5 for GW16 (Coventry at home), and 18.7 over GW15–19, ahead of both.
 Drop whichever Arsenal winger (Eze/Madueke) loses his place to Saka. Pundit has Eze lowest of our mids over GW15–19 (17.6).
 
 **GW16 XI: LOCKED (4-5-1)**
