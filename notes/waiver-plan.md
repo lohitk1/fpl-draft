@@ -14,6 +14,19 @@ Final plan (agreed 9 Dec, using the Fantasy Football Pundit predictions in `data
 | 3 | Yeremy Pino (CRY MID) | Rayan | Backup, GW15 only. Goes through only if Hinshelwood is taken. MUN at home (Pundit 4.5 if he starts). |
 | 4 | Enciso (IPS MID) | Rayan | Second backup, GW15 only. NEW at home (5.4 if he starts). |
 
+## Trades (sent / planned, 10 Dec)
+Goal: a nailed striker plus streaming slots in DEF and MID (we keep #1 waiver priority while last).
+
+1. **Sent to Mbappu:** Rudoni + Marmoush → **Calvert-Lewin** + Mainoo. Mainoo becomes the MID streaming slot.
+2. **If rejected:** Ajer + Eze + Marmoush → **Calvert-Lewin** + Mainoo + **Matheus Nunes** (their weakest defenders: O'Reilly 30, Matheus N. 34, Egan 46).
+   - Season pts: we give 132, we get 145. Two streaming slots (DEF + MID).
+   - Sells high on Ajer: Brentford have conceded 13 from 22.7 expected.
+   - Keeps Rudoni; Madueke is our Arsenal winger.
+3. If the deal goes through before the Friday 13:30 waiver deadline, change the claims to drop the junk players (Mainoo / Matheus) instead of Rayan.
+
+**Sell-high list (10 Dec):** McBurnie (10 goals + assists from 4.7 expected), Ajer/Kelleher (Brentford luck), Kadıoğlu (Brighton luck), Rudoni (mild).
+**Unlucky, keep:** Rayan (1 goal + assist from 4.7 expected).
+
 **Keeping defenders who are the last of their club:**
 
 | Player | Pundit GW15–19 | Reason |
