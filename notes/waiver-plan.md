@@ -1,6 +1,6 @@
 # Waiver plan (Parado No Bailão)
 
-_Last updated: 9 Dec 2026 (before GW15)_
+_Last updated: 14 Dec 2026 (before GW16)_
 
 ## GW15 claims (deadline Fri 11 Dec 2026, 13:30 UK)
 We're last, so we have the #1 priority. Waivers run in rounds: only claim 1 is guaranteed.
@@ -57,19 +57,46 @@ Goal: a nailed striker plus streaming slots in DEF and MID (we keep #1 waiver pr
 - McBurnie: our own three models average about 3.5 (FPL's 7.8 is just his form). Still our best forward.
 - Marmoush is benched for minutes risk. If he's confirmed starting at Hull, Pundit has him above Jesus (3.9 vs 3.3).
 
-## GW16: GET RAYAN BACK
-Use the #1 claim to re-sign **Rayan** (BOU MID) and drop whichever rental came in (Hinshelwood/Yeremy/Enciso). Pundit has Rayan at 4.5 for GW16 (Coventry at home), and 18.7 over GW15–19, ahead of both.
-Drop whichever Arsenal winger (Eze/Madueke) loses his place to Saka. Pundit has Eze lowest of our mids over GW15–19 (17.6).
+## GW16 plan (agreed 14 Dec 2026)
+**Opponent:** Firestrike007 (7th, cold: about 27 a week before GW15; Pundit has them at about 36 vs our 40–42). We're favourites, so **play it safe** with a high floor.
 
-**GW16 XI: LOCKED (4-5-1)**
-- DEF: Kadıoğlu IPS (H), Ajer NEW (H), Elvedi FUL (H), Smith COV (H)
-- MID: Bruno @ARS, Rudoni @BOU, Madueke MUN (H), Eze MUN (H), Rayan COV (H)
-- FWD: Jesus EVE (H)
-- Bench: McBurnie @MCI (first), Marmoush @LIV, Robertson @LIV. GK: Kelleher NEW (H) or Kinsky @LIV, our call.
-- Smith, McBurnie and Jesus were all about 3.0 across the models. Smith is in because COV have the 2nd-worst attack.
-- Clean-sheet odds (our xG model): BOU 45% (best in the league), LEE 40%, BHA 38%, BRE 30%, TOT 25%.
-  The only free defenders on 40%+ teams are Khusanov (MCI, rotation risk, Pundit 2.9) and Gudmundsson (LEE, 1.7).
-  Neither would start over our four, so no Robertson swap this week.
+**League rules (confirmed by the user):** no open first-come free agency. Free agency is only a 24-hour window after waivers, and a dropped player is locked for 24 hours. Only waiver claim #1 is protected; #2 is processed after everyone else's first claim.
+
+### Waiver claims (Fri 13:30)
+| # | In | Out | Why |
+|---|---|---|---|
+| 1 | **Fernández-Pardo** (NEW FWD) | Marmoush | Marmoush was benched at Hull (14 Dec). FP took Osula's place and scored 2 vs Ipswich. No free forward is a nailed starter, so FP is the one to guarantee. |
+| 2 | **Rayan** (BOU MID) | Hinshelwood | Best free MID: 0.35 xGI/90 and about 2.0 expected attacking pts per 90 vs FP's 1.5. Bournemouth are 2nd for xG but 8.5 goals under it. Less likely to be taken than FP. |
+| 3 | Tzolis (ARS MID) | Eze | User's call; Tzolis is a £34m buy. Note: Eze's numbers are better (0.40 vs 0.36 xGI/90), and they share the left-wing spot. |
+
+**Defence: no changes.** Keep Kadıoğlu, Smith, Elvedi, Robertson and Ajer.
+- Gudmundsson is *not* an upgrade on Elvedi: 0.09 xGI/90 vs 0.13, and 0 DEFCON hits vs 6 in 12. His lead is 2 assists + 4 bonus.
+- If a trade frees a defender slot: **O'Nien** (9.7 defensive actions/90, 0.18 xGI/90) > Struijk (in for injured Dunk) > Gudmundsson.
+- Lacroix hasn't played a minute yet, so wait.
+
+### Trade proposal (to Drafted To the Arny, not proposed yet)
+**Ask:** McBurnie + Madueke + Hinshelwood → **Barcola + Manzambi + a forward** (Georginio or Gyökeres, kept as a throwaway).
+- **McBurnie:** sell high. 10 goals + assists from 4.7 xGI, and Hull have the worst xG in the league (1.10/game) but are +3.6 goals over it.
+- **Madueke:** 4 blanks in a row, xGI falling, and Saka is back about 27 Dec. Pitch: Pundit has him at 18.2 for GW16–19, 2nd on our squad.
+- **Barcola:** 1 goal from 2.84 xG, Liverpool 7.7 goals under xG. GW15 zero was his suspension.
+- **Manzambi:** 11 starts in a row, 0.53 xGI/90, but assists (5 from 2.0 xA) and bonus (10) are running hot. Expect about 4–4.5 pts per start.
+- Arny has no starting forward; that's our leverage. Not interested in: Dango, Enciso, Hume, Isidor.
+- **Only do this if the FP claim lands.** Without McBurnie, our forwards are FP, Marmoush (benched) and Jesus (ill, 75%).
+- If Hinshelwood goes in the trade, the Rayan claim needs a different drop.
+
+### Clean-sheet odds GW16 (Fantasy Football Pundit)
+MCI 50%, BHA 43%, BOU 42%, ARS 41%, LEE 38%, NFO 37%, SUN 36%, LIV 33%, BRE 29%, CHE 29%, CRY 25%, EVE 25%, FUL 22%, AVL 18%; Spurs (at LIV) lower.
+
+### GW16 XI: provisional (4-5-1)
+- GK: **Kelleher** NEW (H), 29%. Kinsky at LIV is under 18%.
+- DEF: Kadıoğlu IPS (H) 43%, Smith COV (H) 42%, Elvedi FUL (H) 38%, Robertson @LIV (attacking upside, 0.27 xGI/90)
+- MID: Bruno @ARS, Madueke MUN (H), Eze/Tzolis MUN (H), Rudoni @BOU, Rayan COV (H)
+- FWD: Fernández-Pardo @BRE (or Jesus if Forest's Friday presser has him ahead of Delap)
+- Bench: Ajer, McBurnie @MCI, the other forward
+- **Thursday:** check Brighton's XI at Panathinaikos (Kadıoğlu rotation risk).
+- **Friday:** check Forest's press conference (Jesus illness and Delap).
+
+_The GW17 XI below was written on 9 Dec and is outdated; rework it after GW16 waivers and trades._
 
 **GW17 XI: LOCKED (3-5-2)**
 - DEF: Ajer @IPS, Elvedi @AVL, Kadıoğlu @FUL
