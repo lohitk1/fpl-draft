@@ -14,16 +14,7 @@ Final plan (agreed 9 Dec, using the Fantasy Football Pundit predictions in `data
 | 3 | Yeremy Pino (CRY MID) | Rayan | Backup, GW15 only. Goes through only if Hinshelwood is taken. MUN at home (Pundit 4.5 if he starts). |
 | 4 | Enciso (IPS MID) | Rayan | Second backup, GW15 only. NEW at home (5.4 if he starts). |
 
-## Trades (sent / planned, 10 Dec)
-Goal: a nailed striker plus streaming slots in DEF and MID (we keep #1 waiver priority while last).
-
-1. **Sent to Mbappu:** Rudoni + Marmoush → **Calvert-Lewin** + Mainoo. Mainoo becomes the MID streaming slot.
-2. **If rejected:** Ajer + Eze + Marmoush → **Calvert-Lewin** + Mainoo + **Matheus Nunes** (their weakest defenders: O'Reilly 30, Matheus N. 34, Egan 46).
-   - Season pts: we give 132, we get 145. Two streaming slots (DEF + MID).
-   - Sells high on Ajer: Brentford have conceded 13 from 22.7 expected.
-   - Keeps Rudoni; Madueke is our Arsenal winger.
-3. If the deal goes through before the Friday 13:30 waiver deadline, change the claims to drop the junk players (Mainoo / Matheus) instead of Rayan.
-
+## Squad notes (10 Dec)
 **Sell-high list (10 Dec):** McBurnie (10 goals + assists from 4.7 expected), Ajer/Kelleher (Brentford luck), Kadıoğlu (Brighton luck), Rudoni (mild).
 **Unlucky, keep:** Rayan (1 goal + assist from 4.7 expected).
 
@@ -42,7 +33,6 @@ Goal: a nailed striker plus streaming slots in DEF and MID (we keep #1 waiver pr
 - **Yeremy/Enciso long-term:** no. Both are below Rayan over GW15–19.
 - **N. Williams:** Forest still have Jair Cunha free.
 - **Caicedo / other DMs:** Caicedo's 4.68 pts per 90 is one 16-pt haul; he averaged about 2.6 before it.
-- **Trade offer (Isidor + Barcola for Rudoni + Marmoush): declined.** Isidor only starts while Brobbey is injured, and Barcola is suspended until 19 Dec and gets rotated.
 
 **Robertson's fixtures:** HUL away in GW15, then LIV, BOU, BHA and MCI. Pundit's lowest defender for GW15–19 (8.6). He's a hold for after GW19.
 
@@ -71,18 +61,8 @@ Goal: a nailed striker plus streaming slots in DEF and MID (we keep #1 waiver pr
 
 **Defence: no changes.** Keep Kadıoğlu, Smith, Elvedi, Robertson and Ajer.
 - Gudmundsson is *not* an upgrade on Elvedi: 0.09 xGI/90 vs 0.13, and 0 DEFCON hits vs 6 in 12. His lead is 2 assists + 4 bonus.
-- If a trade frees a defender slot: **O'Nien** (9.7 defensive actions/90, 0.18 xGI/90) > Struijk (in for injured Dunk) > Gudmundsson.
+- If a defender slot opens up: **O'Nien** (9.7 defensive actions/90, 0.18 xGI/90) > Struijk (in for injured Dunk) > Gudmundsson.
 - Lacroix hasn't played a minute yet, so wait.
-
-### Trade proposal (to Drafted To the Arny, not proposed yet)
-**Ask:** McBurnie + Madueke + Hinshelwood → **Barcola + Manzambi + a forward** (Georginio or Gyökeres, kept as a throwaway).
-- **McBurnie:** sell high. 10 goals + assists from 4.7 xGI, and Hull have the worst xG in the league (1.10/game) but are +3.6 goals over it.
-- **Madueke:** 4 blanks in a row, xGI falling, and Saka is back about 27 Dec. Pitch: Pundit has him at 18.2 for GW16–19, 2nd on our squad.
-- **Barcola:** 1 goal from 2.84 xG, Liverpool 7.7 goals under xG. GW15 zero was his suspension.
-- **Manzambi:** 11 starts in a row, 0.53 xGI/90, but assists (5 from 2.0 xA) and bonus (10) are running hot. Expect about 4–4.5 pts per start.
-- Arny has no starting forward; that's our leverage. Not interested in: Dango, Enciso, Hume, Isidor.
-- **Only do this if the FP claim lands.** Without McBurnie, our forwards are FP, Marmoush (benched) and Jesus (ill, 75%).
-- If Hinshelwood goes in the trade, the Rayan claim needs a different drop.
 
 ### Clean-sheet odds GW16 (Fantasy Football Pundit)
 MCI 50%, BHA 43%, BOU 42%, ARS 41%, LEE 38%, NFO 37%, SUN 36%, LIV 33%, BRE 29%, CHE 29%, CRY 25%, EVE 25%, FUL 22%, AVL 18%; Spurs (at LIV) lower.
@@ -96,7 +76,7 @@ MCI 50%, BHA 43%, BOU 42%, ARS 41%, LEE 38%, NFO 37%, SUN 36%, LIV 33%, BRE 29%,
 - **Thursday:** check Brighton's XI at Panathinaikos (Kadıoğlu rotation risk).
 - **Friday:** check Forest's press conference (Jesus illness and Delap).
 
-_The GW17 XI below was written on 9 Dec and is outdated; rework it after GW16 waivers and trades._
+_The GW17 XI below was written on 9 Dec and is outdated; rework it after GW16 waivers._
 
 **GW17 XI: LOCKED (3-5-2)**
 - DEF: Ajer @IPS, Elvedi @AVL, Kadıoğlu @FUL
