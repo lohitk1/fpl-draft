@@ -52,7 +52,7 @@ Final plan (agreed 9 Dec, using the Fantasy Football Pundit predictions in `data
 
 **League rules (confirmed by the user):** no open first-come free agency. Free agency is only a 24-hour window after waivers, and a dropped player is locked for 24 hours. Only waiver claim #1 is protected; #2 is processed after everyone else's first claim.
 
-### Waiver claims (Fri 13:30)
+### Waiver claims (deadline Fri 18 Dec, 11:00 UK; GW16 deadline Sat 19 Dec, 11:00)
 | # | In | Out | Why |
 |---|---|---|---|
 | 1 | **Fernández-Pardo** (NEW FWD) | Marmoush | Marmoush was benched at Hull (14 Dec). FP took Osula's place and scored 2 vs Ipswich. No free forward is a nailed starter, so FP is the one to guarantee. |
