@@ -264,7 +264,9 @@ def waiver_results(state, pl):
         if r["result"] == "a":
             lines.append(f"\u2705 Got {nm(r['element_in'])} (dropped {nm(r['element_out'])})")
         else:
-            winner = next((x for x in rows if x["element_in"] == r["element_in"] and x["result"] == "a" and x["kind"] == "w"), None)
+            # only this gameweek's claims: the player may have been claimed by someone else earlier in the season
+            winner = next((x for x in rows if x["event"] == r["event"] and x["element_in"] == r["element_in"]
+                           and x["result"] == "a" and x["kind"] == "w"), None)
             why = (f"taken by {names.get(winner['entry'], 'someone')}" if winner else "player taken") if r["result"] == "di" \
                 else f"{nm(r['element_out'])} was already used in an earlier claim"
             lines.append(f"\u274c Lost {nm(r['element_in'])}: {why}")

@@ -472,7 +472,8 @@ export async function waiverResults(state: State, pl: Map<number, Player>, src: 
   const nm = (pid: number) => pl.get(pid)?.name ?? `#${pid}`;
   const lines = mine.map((r) => {
     if (r.result === "a") return `✅ Got ${nm(r.element_in)} (dropped ${nm(r.element_out)})`;
-    const winner = rows.find((x) => x.element_in === r.element_in && x.result === "a" && x.kind === "w");
+    // only this gameweek's claims: the player may have been claimed by someone else earlier in the season
+    const winner = rows.find((x) => x.event === r.event && x.element_in === r.element_in && x.result === "a" && x.kind === "w");
     const why = r.result === "di"
       ? (winner ? `taken by ${names.get(winner.entry) ?? "someone"}` : "player taken")
       : `${nm(r.element_out)} was already used in an earlier claim`;
