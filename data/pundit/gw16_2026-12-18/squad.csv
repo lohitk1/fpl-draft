@@ -1,0 +1,16 @@
+name,team,pos,opponent,pts_weighted,pts_if_starts,start_pct,lineup,cs_pct,fdr,news
+Kelleher,BRE,GKP,NEW(H),3.55,3.737,95,XI,29.4,3,
+Kinsky,TOT,GKP,LIV(A),3.028,3.188,95,XI,18.2,4,
+F.Kadıoğlu,BHA,DEF,IPS(H),4.394,5.493,80,XI,45.5,2,
+Elvedi,LEE,DEF,FUL(H),3.812,4.236,90,XI,40.0,2,
+Khusanov,MCI,DEF,HUL(H),3.689,4.611,80,XI,45.5,3,
+Smith,BOU,DEF,COV(H),3.447,4.308,80,XI,44.4,2,
+Robertson,TOT,DEF,LIV(A),1.595,2.278,70,XI,18.2,4,
+Madueke,ARS,MID,MUN(H),5.438,6.043,90,XI,42.0,2,
+Hinshelwood,BHA,MID,IPS(H),4.321,6.173,70,XI,45.5,2,
+B.Fernandes,MUN,MID,ARS(A),4.052,4.503,90,XI,9.1,5,
+Rudoni,COV,MID,BOU(A),3.685,4.095,90,XI,11.1,3,
+Damsgaard,BRE,MID,NEW(H),2.971,4.244,70,XI,29.4,3,
+Fernandez-Pardo,NEW,FWD,BRE(A),3.301,4.126,80,XI,16.7,4,
+Igor Jesus,NFO,FWD,EVE(H),1.32,4.4,30,potential,36.4,3,
+McBurnie,HUL,FWD,MCI(A),,,,not listed,6.7,5,Thigh injury - Unknown return date

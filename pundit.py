@@ -1,16 +1,25 @@
 #!/usr/bin/env python3
-"""Fetch Fantasy Football Pundit's FPL points predictor and store it in data/pundit/.
+"""Fetch Fantasy Football Pundit data for the upcoming gameweek(s) and store it in data/pundit/.
 
-The page embeds every player's projection (all upcoming GWs) as JSON, so no browser is needed.
-  predicted_points        = points if the player STARTS ("assume starting" toggle ON)
-  predicted_points_start  = predicted_points * start probability (toggle OFF, the site's default view)
-These are standard FPL points, NOT this league's draft scoring. Use as a relative ranking only.
-Output: data/pundit/gw<first>_<date>/gw<N>.csv per gameweek.
+Output: data/pundit/gw<first>_<date>/
+  gw<N>.csv         points predictor, one file per gameweek:
+                      pts_if_starts = points if the player STARTS (site's "assume starting" ON)
+                      pts_weighted  = pts_if_starts * start probability (toggle OFF, the site's default view)
+  clean_sheets.csv  clean sheet % per team and fixture (cs_source says where the site got it, e.g. "odds")
+  lineups.csv       predicted line-ups (starting 11 + potential starters) with start % and FPL injury news
+  fdr.csv           official FPL fixture difficulty (1-5, lower = easier), from the FPL API, not Pundit
+  squad.csv         the user's squad for the first gameweek, combining all of the above
+Points are standard FPL, NOT this league's draft scoring. Use as a relative ranking only.
 Usage: ./pundit.py [first_gw] [n_gameweeks]   (default: upcoming GW, 5 gameweeks)
 """
-import csv, json, re, sys, urllib.request, datetime, pathlib
+import csv, html, json, re, sys, unicodedata, urllib.request, datetime, pathlib
 
-URL = "https://www.fantasyfootballpundit.com/fpl-points-predictor/"
+from fpl_draft import api, league
+
+SITE = "https://www.fantasyfootballpundit.com/"
+URL = SITE + "fpl-points-predictor/"
+CS_URL = SITE + "premier-league-clean-sheet-odds/"
+LINEUP_URL = SITE + "fantasy-premier-league-team-news/"
 OUT = pathlib.Path(__file__).parent / "data" / "pundit"
 
 
@@ -19,22 +28,128 @@ def get(url):
     return urllib.request.urlopen(req, timeout=30).read().decode()
 
 
-def parse(html):
-    s = html.replace('\\"', '"').replace("\\\\", "\\")
+def embedded(page, start, key):
+    """JSON objects beginning with `start` and containing `key`, from the page's embedded data."""
+    s = page.replace('\\"', '"').replace("\\\\", "\\")
     rows, dec, pos = [], json.JSONDecoder(), 0
     while True:
-        i = s.find('{"gw":', pos)
+        i = s.find(start, pos)
         if i < 0:
-            break
+            return rows
         try:
             obj, end = dec.raw_decode(s, i)
         except ValueError:
             pos = i + 1
             continue
-        if "predicted_points" in obj:
+        if key in obj:
             rows.append(obj)
         pos = end
-    return rows
+
+
+def parse(page):
+    return embedded(page, '{"gw":', "predicted_points")
+
+
+def clean_sheets(page, first, last):
+    """(rows for clean_sheets.csv, {site team name: short code})"""
+    teams = embedded(page, '{"team_code":', "cells")
+    out = [{"gw": c["gw"], "team": t["team_short"], "opponent": c["opponent_short"] + ("(H)" if c["is_home"] else "(A)"),
+            "cs_pct": round(100 * float(c["cs_prob"]), 1), "cs_source": c["cs_source"]}
+           for t in teams for c in t["cells"] if first <= c["gw"] <= last and c["cs_prob"] is not None]
+    out.sort(key=lambda r: (r["gw"], -r["cs_pct"]))
+    return out, {t["team_name"]: t["team_short"] for t in teams}
+
+
+def plain(name):
+    name = name.translate(str.maketrans("øØłŁđß", "oOlLds"))
+    name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    return " ".join(re.sub(r"[^a-z]", " ", name.lower()).split())
+
+
+def find_player(full, short, players):
+    """Match a site name to one of a team's draft players; None if missing or ambiguous."""
+    words = set(plain(full).split())
+    tests = [
+        lambda e: plain(e["first_name"] + " " + e["second_name"]) == plain(full),
+        lambda e: plain(e["web_name"]) in (plain(short), plain(full)),
+        lambda e: words <= set(plain(e["first_name"] + " " + e["second_name"]).split()),
+        lambda e: plain(e["web_name"]).split()[-1] in words,
+    ]
+    for test in tests:
+        hits = [e for e in players if test(e)]
+        if len(hits) == 1:
+            return hits[0]
+    return None
+
+
+def lineups(page, names, boot):
+    """Predicted line-up rows for lineups.csv."""
+    team_ids = {t["short_name"]: t["id"] for t in boot["teams"]}
+    out = []
+    for table in re.findall(r"<table.*?</table>", page, re.S):
+        cap = re.search(r"<caption>(.*?) (predicted starting 11|potential starters)</caption>", table)
+        if not cap:
+            continue
+        team = names[html.unescape(cap[1])]
+        squad = [e for e in boot["elements"] if e["team"] == team_ids[team]]
+        for tr in re.findall(r"<tr>(.*?)</tr>", table, re.S):
+            cells = [re.sub(r"<!--.*?-->", "", c) for c in re.findall(r"<td.*?>(.*?)</td>", tr, re.S)]
+            if not cells:
+                continue
+            spans = re.findall(r">([^<>]+)<", cells[0])
+            full, short = html.unescape(spans[0]), html.unescape(spans[-1])
+            pos, mins, pct = (re.sub(r"<[^>]+>", "", c).strip() for c in cells[1:4])
+            e = find_player(full, short, squad)
+            out.append({"team": team, "section": "XI" if cap[2].startswith("predicted") else "potential",
+                        "name": full, "pos": pos, "last_gw_mins": mins, "start_pct": pct.rstrip("%"),
+                        "draft_id": e["id"] if e else "", "status": e["status"] if e else "",
+                        "news": e["news"] if e else ""})
+    return out
+
+
+def official_fdr(boot, first, last):
+    short = {t["id"]: t["short_name"] for t in boot["teams"]}
+    out = []
+    for f in api.fpl_fixtures():
+        if f["event"] and first <= f["event"] <= last:
+            for side, other, venue in (("h", "a", "H"), ("a", "h", "A")):
+                out.append({"gw": f["event"], "team": short[f[f"team_{side}"]],
+                            "opponent": f"{short[f[f'team_{other}']]}({venue})", "fdr": f[f"team_{side}_difficulty"]})
+    out.sort(key=lambda r: (r["gw"], r["fdr"], r["team"]))
+    return out
+
+
+def squad(boot, points, cs, lines, fdr, gw):
+    """One row per player in the user's squad for gameweek `gw`."""
+    el = {e["id"]: e for e in boot["elements"]}
+    short = {t["id"]: t["short_name"] for t in boot["teams"]}
+    pos = {t["id"]: t["singular_name_short"] for t in boot["element_types"]}
+    pts = {p["draft_id"]: p for p in points}
+    line = {r["draft_id"]: r for r in lines}
+    out = []
+    for pid in league.my_squad_ids():
+        e = el[pid]
+        team = short[e["team"]]
+        p, l = pts.get(pid, {}), line.get(pid, {})
+        out.append({
+            "name": e["web_name"], "team": team, "pos": pos[e["element_type"]],
+            "opponent": " + ".join(r["opponent"] for r in fdr if r["gw"] == gw and r["team"] == team),
+            "pts_weighted": p.get("pts_weighted", ""), "pts_if_starts": p.get("pts_if_starts", ""),
+            "start_pct": l.get("start_pct", ""), "lineup": l.get("section", "not listed"),
+            "cs_pct": " + ".join(str(r["cs_pct"]) for r in cs if r["gw"] == gw and r["team"] == team),
+            "fdr": " + ".join(str(r["fdr"]) for r in fdr if r["gw"] == gw and r["team"] == team),
+            "news": e["news"],
+        })
+    order = ["GKP", "DEF", "MID", "FWD"]
+    out.sort(key=lambda r: (order.index(r["pos"]), -(r["pts_weighted"] or 0)))
+    return out
+
+
+def write(path, rows):
+    with open(path, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w.writeheader(); w.writerows(rows)
+    print(f"{len(rows)} rows -> {path}")
 
 
 def build(rows, gw, by_code):
@@ -57,7 +172,7 @@ def build(rows, gw, by_code):
             "pts_weighted": float(r["predicted_points_start"]),
             "start_pct": r["start_pct"] or "", "fixtures": r["fixture_count"],
             "opponent": r["opponent_abbr"] + ("(H)" if r["is_home"] else "(A)"),
-            "fdr": r["difficulty"], "source": r["source"],
+            "pundit_fdr": r["difficulty"], "source": r["source"],
         }
         out.append(d)
     out.sort(key=lambda d: -d["pts_if_starts"])
@@ -69,18 +184,22 @@ def main():
     gws = sorted({r["gw"] for r in rows})
     first = int(sys.argv[1]) if len(sys.argv) > 1 else gws[0]
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 5
-    boot = json.loads(get("https://draft.premierleague.com/api/bootstrap-static"))
+    boot = api.bootstrap()
     by_code = {e["code"]: e["id"] for e in boot["elements"]}
     # one folder per run, named by the upcoming GW and today's date, so reruns never overwrite old analyses
     snap = OUT / f"gw{first}_{datetime.date.today().isoformat()}"
     snap.mkdir(parents=True, exist_ok=True)
-    for gw in [g for g in gws if g >= first][:n]:
-        out = build(rows, gw, by_code)
-        f = snap / f"gw{gw}.csv"
-        with open(f, "w", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=list(out[0]))
-            w.writeheader(); w.writerows(out)
-        print(f"GW{gw}: {len(out)} players -> {f}")
+    wanted = [g for g in gws if g >= first][:n]
+    points = {gw: build(rows, gw, by_code) for gw in wanted}
+    for gw in wanted:
+        write(snap / f"gw{gw}.csv", points[gw])
+    cs, names = clean_sheets(get(CS_URL), first, wanted[-1])
+    lines = lineups(get(LINEUP_URL), names, boot)
+    fdr = official_fdr(boot, first, wanted[-1])
+    write(snap / "clean_sheets.csv", cs)
+    write(snap / "lineups.csv", lines)
+    write(snap / "fdr.csv", fdr)
+    write(snap / "squad.csv", squad(boot, points[first], cs, lines, fdr, first))
     (snap / "all_horizons.json").write_text(json.dumps(
         {"fetched": datetime.datetime.utcnow().isoformat() + "Z", "rows": rows}))
 
