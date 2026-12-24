@@ -1,0 +1,16 @@
+name,team,pos,opponent,pts_weighted,pts_if_starts,start_pct,lineup,cs_pct,fdr,news
+Kinsky,TOT,GKP,BOU(H),3.55,3.737,95,XI,29.4,3,
+Kelleher,BRE,GKP,IPS(A),,,,not listed,35.7,2,Suspended until 30 Dec
+F.Kadıoğlu,BHA,DEF,FUL(A),3.749,4.686,80,XI,34.5,2,
+Elvedi,LEE,DEF,AVL(A),2.584,2.872,90,XI,23.8,3,
+Khusanov,MCI,DEF,NEW(A),2.518,3.147,80,XI,29.4,3,
+Robertson,TOT,DEF,BOU(H),2.261,3.23,70,XI,29.4,3,
+Smith,BOU,DEF,TOT(A),2.013,2.517,80,XI,22.2,3,
+B.Fernandes,MUN,MID,NFO(H),5.678,6.308,90,XI,29.4,2,
+Madueke,ARS,MID,CRY(A),5.209,5.787,90,XI,43.5,2,
+Rudoni,COV,MID,CHE(H),4.364,4.849,90,XI,13.3,3,Shoulder injury - 75% chance of playing
+Damsgaard,BRE,MID,IPS(A),3.228,4.611,70,XI,35.7,2,
+Hinshelwood,BHA,MID,FUL(A),3.066,5.11,60,XI,34.5,2,
+Fernandez-Pardo,NEW,FWD,MCI(H),3.258,4.073,80,XI,15.4,4,
+Igor Jesus,NFO,FWD,MUN(A),1.329,4.431,30,potential,20.0,3,
+McBurnie,HUL,FWD,LIV(H),,,,not listed,13.3,4,Thigh injury - Unknown return date
