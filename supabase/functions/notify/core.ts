@@ -127,7 +127,7 @@ const MINE: Record<string, string[]> = {
   clean_sheets: ["Brick wall 🧱", "Shutout 🔒", "Fortress 🏰", "Iron curtain 🛡️", "Bus parked 🚌", "Locked down 🔐"],
   defensive_contribution: ["Dirty work 🦾", "Grafter 💪", "Unsung hero 🫡", "Vacuum cleaner 🧹", "Destroyer mode 🤖", "Every ball his 😤", "Blue-collar points 👷"],
   bonus: ["Free money 💰", "Bonus bagged 💸", "Ref's favourite 🤑", "Cherry on top 🍒", "Extra smug 😏"],
-  saves: ["Hands like glue 🧤", "Octopus arms 🐙", "Bro's a spider 🕷️", "Saving our asses 🙏", "Fingertips 🖐️"],
+  saves: ["Cat-like reflexes 🐈", "Denied 🚫", "Daylight robbery 💰", "Fully stretched 🤸", "Reflexes on another level ⚡", "No chance mate 🙅"],
   penalties_saved: ["PEN SAVED 🦸", "Fucking legend 🧤🔥", "Read him like a book 📖", "NOT TODAY 🚫"],
   yellow_cards: ["Calm down 🟨", "Chill bro 😬", "Tone it down 🫠", "Don't get sent off 🙃"],
   red_cards: ["Absolute clown 🤡", "Bro what 🟥", "Early shower 🚿", "Selfish prick 😤"],
@@ -141,7 +141,7 @@ const BIG: Record<string, [number, string[]][]> = { // [at least this many, line
     [2, ["BRACE ✌️🔥", "Back for seconds 🍽️", "Two for the king 👑", "Brace, he's heating up 🌶️"]]],
   assists: [[3, ["Assist hat-trick 🎩", "Triple assist demolition 💣"]], [2, ["DOUBLE ASSIST, HE'S COOKING 🔥", "Assist brace ✌️🪄"]]],
   bonus: [[3, ["Man of the match 🏆", "MOTM performance 👑", "Best on the pitch 🐐"]], [2, ["Silver medal 🥈", "Still elite 💸"]], [1, ["Little tip 🪙", "Bonus is bonus 💵"]]],
-  saves: [[9, ["Give him a knighthood 🗡️", "Wall of fucking China 🧱"]], [6, ["Carrying the defence 🎒", "Shot-stopping clinic 🧤🔥"]]],
+  saves: [[9, ["Prime De Gea 🧤🔥", "Peak Buffon 🐐", "Unbeatable today ⛔"]], [6, ["Keeper's on fire 🔥", "One-man wall 🧱", "Saving our season 🙏"]]],
 };
 function hype(k: string, val: number, pos: string): string {
   for (const [n, lines] of BIG[k] ?? []) if (val >= n) return pick(lines);
