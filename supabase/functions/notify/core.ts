@@ -84,8 +84,6 @@ async function picks(src: Source, entry: number, gw: number): Promise<any[] | nu
   }
 }
 
-const startingXi = async (src: Source, entry: number, gw: number): Promise<number[]> =>
-  ((await picks(src, entry, gw)) ?? []).filter((p) => p.position <= 11).map((p) => p.element);
 
 async function myMatch(src: Source, gw: number) {
   const d = await src.league();
@@ -389,7 +387,7 @@ function autoSub(out: number, xi: Set<number>, bench: number[], skip: Set<number
   return null;
 }
 
-/** Game-start alert, sent just after kickoff once the live feed shows who is on the pitch: who's starting, who isn't, and the auto-sub in line. */
+/** Backup lineup alert, sent just after kickoff from the live feed, only for matches whose lineups() alert never went out (ESPN late or down). */
 export async function kickoffs(gw: number, state: State, pl: Map<number, Player>, src: Source, now: number): Promise<Alert[]> {
   const gwPicks = await picks(src, MY_ENTRY_ID, gw);
   if (!gwPicks) return [];
@@ -406,6 +404,7 @@ export async function kickoffs(gw: number, state: State, pl: Map<number, Player>
   const out: Alert[] = [];
   for (const fx of feed.fixtures ?? []) {
     if (!fx.started || done.includes(fx.id)) continue;
+    if ((state._lusent ?? []).includes(fx.id)) { done.push(fx.id); continue; } // already told an hour before
     if (fx.kickoff_time && now - ts(fx.kickoff_time) > LIVE_AFTER) { done.push(fx.id); continue; } // long over: too late to be useful
     const teams = [fx.team_h, fx.team_a];
     const inFx = (i: number) => teams.includes(pl.get(i)?.teamId ?? -1);
@@ -483,7 +482,7 @@ const x1 = (w: string, e: any) => words(e.web_name.replace(/^.*\./, "")).join(" 
 
 /**
  * Lineup alert, sent as soon as ESPN shows both official XIs (about an hour before kickoff, after our deadline):
- * which of our players start, who an auto-sub would bring on for those who don't, and the opponent's players in that match.
+ * which of our players start, and who an auto-sub would bring on for those who don't.
  */
 export async function lineups(gw: number, state: State, pl: Map<number, Player>, src: Source, now: number): Promise<Alert[]> {
   const gwPicks = await picks(src, MY_ENTRY_ID, gw);
@@ -495,8 +494,8 @@ export async function lineups(gw: number, state: State, pl: Map<number, Player>,
   const sorted = [...gwPicks].sort((a, b) => a.position - b.position);
   const xi = new Set<number>(sorted.filter((p) => p.position <= 11).map((p) => p.element));
   const bench = sorted.filter((p) => p.position > 11).map((p) => p.element);
-  const opp = await myMatch(src, gw);
-  const oppXi = opp ? await startingXi(src, opp.entry, gw) : [];
+  const skip = new Set<number>([...(state._subs ?? []), ...(state._nostart ?? [])]); // already promised, or not starting themselves
+  const cur = new Set<number>(state._xi ?? xi); // the XI after the auto-subs already promised
   const nm = (i: number) => pl.get(i)?.name ?? `#${i}`;
   const out: Alert[] = [];
   for (const fx of await src.fixtures()) {
@@ -505,8 +504,8 @@ export async function lineups(gw: number, state: State, pl: Map<number, Player>,
     if (fx.started || now >= ko) { done.push(fx.id); continue; } // too late: the kickoff alert takes over
     if (now < ko - LINEUP_LEAD) continue;
     const inFx = (i: number) => [fx.team_h, fx.team_a].includes(pl.get(i)?.teamId ?? -1);
-    const mine = sorted.map((p) => p.element).filter(inFx), theirs = oppXi.filter(inFx);
-    if (!mine.length && !theirs.length) { done.push(fx.id); continue; }
+    const mine = sorted.map((p) => p.element).filter(inFx);
+    if (!mine.length) { done.push(fx.id); continue; }
 
     let rosters: Record<number, any[]>;
     try {
@@ -532,30 +531,34 @@ export async function lineups(gw: number, state: State, pl: Map<number, Player>,
     if (starters(fx.team_h) < 11 || starters(fx.team_a) < 11) continue; // not announced yet
     done.push(fx.id);
 
-    // "start", "sub" (on the bench), or "absent" (not in the squad list, or a name we couldn't match: said so in the alert)
-    const status = (i: number): "start" | "sub" | "absent" => {
+    (state._lusent ??= []).push(fx.id);
+
+    const status = (i: number): boolean => {
       const r = findInRoster(el.get(i), rosters[pl.get(i)!.teamId] ?? [], bs.elements.filter((x: any) => x.team === pl.get(i)!.teamId));
-      return !r ? "absent" : r.starter ? "start" : "sub";
+      return !!r?.starter; // not found (left out of the squad, or a name we can't match) counts as not starting
     };
-    const why = (i: number) => (status(i) === "sub" ? "on the bench" : "not in the squad list");
-    const lines: string[] = [];
-    const starting = mine.filter((i) => xi.has(i) && status(i) === "start").map(nm);
-    if (starting.length) lines.push(`✅ Starting: ${starting.join(", ")}`);
-    const cur = new Set<number>(state._xi ?? xi);
-    const skip = new Set<number>([...(state._subs ?? []), ...(state._nostart ?? [])]);
-    for (const i of mine.filter((i) => xi.has(i) && status(i) !== "start")) {
-      const sub = autoSub(i, cur, bench, skip, pl);
-      const subNote = sub === null ? "no valid auto-sub" : `${nm(sub)} comes in only if he plays 0 minutes; a cameo blocks it`;
-      lines.push(`❌ NOT STARTING: ${nm(i)}, ${why(i)} (${subNote})`);
+    for (const b of bench.filter(inFx)) if (!status(b)) { (state._nostart ??= []).push(b); skip.add(b); }
+    const starting: string[] = [], notStarting: string[] = [];
+    for (const pid of mine.filter((i) => xi.has(i))) {
+      if (status(pid)) { starting.push(nm(pid)); continue; }
+      (state._nostart ??= []).push(pid);
+      const sub = autoSub(pid, cur, bench, skip, pl);
+      if (sub === null) { notStarting.push(`${nm(pid)} (no valid auto-sub)`); continue; }
+      skip.add(sub);
+      (state._subs ??= []).push(sub);
+      cur.delete(pid);
+      cur.add(sub);
+      state._xi = [...cur];
+      notStarting.push(`${nm(pid)} (${nm(sub)} comes in if he doesn't get on)`);
     }
-    const benchHere = mine.filter((i) => !xi.has(i));
-    if (benchHere.length) lines.push(`🪑 Our bench: ${benchHere.map((i) => `${nm(i)} (${status(i) === "start" ? "STARTING" : why(i)})`).join(", ")}`);
-    if (theirs.length && opp) {
-      const s = theirs.filter((i) => status(i) === "start").map(nm), n = theirs.filter((i) => status(i) !== "start").map((i) => `${nm(i)} (${why(i)})`);
-      lines.push(`👀 ${opp.name}: ${[s.length ? `starting ${s.join(", ")}` : "", n.length ? `NOT starting ${n.join(", ")}` : ""].filter(Boolean).join("; ")}`);
-    }
+    const benchHere = mine.filter((i) => !xi.has(i)).map((i) => nm(i) + (status(i) ? " (starting)" : ""));
+    const lines = [
+      starting.length ? `Starting: ${starting.join(", ")}` : "",
+      notStarting.length ? `Not starting: ${notStarting.join(", ")}` : "",
+      benchHere.length ? `Bench: ${benchHere.join(", ")}` : "",
+    ].filter(Boolean);
     const h = teams.get(fx.team_h)?.short_name ?? "?", a = teams.get(fx.team_a)?.short_name ?? "?";
-    out.push([`📋 Lineups out: ${h} v ${a} (kickoff ${clock(ko)})`, lines.join("\n")]);
+    out.push([`⚽ ${h} v ${a} lineups out (kickoff ${clock(ko)})`, lines.join("\n")]);
   }
   return out;
 }
