@@ -129,7 +129,7 @@ const MINE: Record<string, string[]> = {
   saves: ["Cat-like reflexes 🐈", "Denied 🚫", "Daylight robbery 💰", "Fully stretched 🤸", "Reflexes on another level ⚡", "No chance mate 🙅"],
   penalties_saved: ["PEN SAVED 🦸", "Fucking legend 🧤🔥", "Read him like a book 📖", "NOT TODAY 🚫"],
   yellow_cards: ["Calm down 🟨", "Chill bro 😬", "Tone it down 🫠", "Don't get sent off 🙃"],
-  red_cards: ["Absolute clown 🤡", "Bro what 🟥", "Early shower 🚿", "Selfish prick 😤"],
+  red_cards: ["Absolute clown 🤡", "Bro what 🟥", "Selfish prick 😤"],
   own_goals: ["Wrong fucking goal 🥅", "Who's paying you 🕵️", "Sabotage 🧨", "Bro shot himself 🤡"],
   penalties_missed: ["Skied it 🚀", "Twelve fucking yards 📏", "Unforgivable 😭", "Row Z 🎟️"],
   goals_conceded: ["Leaky as fuck 🚰", "Wake up 😤", "Defence on holiday 🏖️", "Fucking sieve 🕳️"],
