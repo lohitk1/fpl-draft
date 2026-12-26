@@ -119,57 +119,44 @@ const signed = (n: number) => (n > 0 ? `+${n}` : `${n}`);
 
 const pick = (l: string[]) => l[Math.floor(Math.random() * l.length)];
 
-/** Something to say about our own player's points, picked at random so it isn't the same every time. */
+/** Something to say about our own player's points, picked at random so it isn't the same every time. Short on purpose. */
 const MINE: Record<string, string[]> = {
-  goals_scored: [
-    "LET'S FUCKING GOOOOO ⚽🔥", "GET IN THERE YOU BEAUTY 😤", "SIUUUUU 🙌", "HE'S DONE IT AGAIN 🐐", "Absolute fucking cinema 🎬",
-    "WHAT A STRIKE, NET'S STILL SHAKING 💥", "Cold. Ice in the veins 🥶", "BALL DON'T LIE 🎯", "Scenes. Absolute scenes 🍾",
-    "OH MY FUCKING DAYS 😱", "Put that shit on a t-shirt 👕", "The keeper's still looking for it 👀", "Frame it. Hang it in the Louvre 🖼️",
-    "HE'S HIM. HE'S FUCKING HIM 🫵", "Somebody check on the goalkeeper's family 🚑", "Ripped the net off the fucking hinges 🥅💥",
-    "That's going straight in my highlight reel 📼", "Ballon d'Or campaign starts NOW 🏆", "Finished like it owed him money 💰",
-    "Get the fuck in, son 🗣️", "We're printing points baby 🖨️", "He doesn't miss. He literally doesn't miss 🎯",
-    "Run it to the corner, kiss the badge, do the lot 😘", "Draft pick of the century right there 💎", "COOKED THE KEEPER, SERVED HIM ON A PLATE 🍳",
-  ],
-  assists: [
-    "Bro's cooking 🧑‍🍳", "Served it on a silver platter 🍽️", "Playmaker shit 🪄", "Assist merchant strikes again 🅰️", "Vision of a fucking hawk 🦅",
-    "Pass so good it should be illegal 🚨", "He saw that before the striker did 🔭", "Gift-wrapped. Bow on top. Merry fucking Christmas 🎁",
-    "Threaded the needle through a fucking keyhole 🪡", "Tap-in delivered by Amazon Prime 📦", "Pure filth from the creator 😮‍💨",
-    "Laser-guided. NASA wants his number 🛰️", "That ball had GPS on it 📍", "Absolute sauce on that delivery 🥫",
-    "He's not a footballer, he's a fucking architect 📐", "Put it on a plate and cut it into small pieces for him 🍴",
-    "Xavi and Iniesta are taking notes 📝", "Unselfish king, we eat 👑", "The pass was harder than the finish, let's be honest 💅",
-    "Assist so clean you could eat off it ✨",
-  ],
-  clean_sheets: [
-    "🧱 Brick wall", "Nothing getting past this lot 🚫", "Shutout, lock it in 🔒", "Defence built like a fortress 🏰", "Clean as fuck 🧼",
-    "Their strikers went home with fuck all 🫥", "Absolute iron curtain 🛡️", "Not a single fucking chance 🙅", "Bus parked, handbrake on, keys thrown away 🚌",
-    "Zero. Nil. Nada. Fuck all 0️⃣", "Defending like their lives depended on it ⚔️", "Locked tighter than Fort Knox 🏦",
-  ],
-  defensive_contribution: [
-    "🦾 Doing the dirty work", "Tackles, blocks, the lot. Grafter 💪", "Unsung hero shit 🫡", "Bro's a fucking vacuum cleaner 🧹",
-    "Running through brick walls for us 🧱", "Every ball's his ball 😤", "Destroyer mode activated 🤖", "Tackle, block, clear, repeat. Machine 🔁",
-    "Kicking every attacker into next week 🦵", "Blue-collar points, we love to see it 👷",
-  ],
-  bonus: [
-    "💰 Free money", "Bonus bag secured 💸", "Ref's favourite today 🤑", "BPS king 👑", "Cherry on top 🍒", "Extra points, extra smug 😏",
-    "The algorithm fucking loves him 🤖", "Tip for the waiter 💵", "Bonus points straight into the bank 🏦",
-  ],
-  saves: ["Hands like glue 🧤", "Wall in goal 🧱", "Saving our asses 🙏", "Octopus arms 🐙", "Fingertips of a god ✋", "Bro's a fucking spider 🕷️", "Shot-stopping masterclass 🧤🔥"],
-  penalties_saved: ["PEN SAVED, ABSOLUTE HERO 🦸", "Guessed right, fucking legend 🧤🔥", "READ HIM LIKE A FUCKING BOOK 📖", "NOT TODAY MOTHERFUCKER 🚫", "Penalty? More like PENALTY DENIED 🙅‍♂️"],
-  yellow_cards: ["Calm down mate 🟨", "Booked, chill bro 😬", "Don't get sent off now 🙃", "Tone it down, psycho 🫠", "One more and you're fucking walking 🚶", "Worth it? Probably not 🤷"],
-  red_cards: ["🟥 Absolute clown", "Sent off?? Bro what 🤡", "Early shower, you muppet 🚿", "What the fuck was that 😭", "Fined a week's wages and benched by me 🪑", "Selfish prick, we needed you 😤"],
-  own_goals: ["🤡 Bro shot himself", "Wrong fucking goal mate 🥅", "Scoring for the other team now?? 💀", "Who's paying you?? 🕵️", "GPS broken, wrong net 🧭", "Absolute sabotage 🧨"],
-  penalties_missed: ["💀 Missed a pen", "Skied it into orbit 🚀", "Pen missed, unforgivable 😭", "Twelve fucking yards. TWELVE 📏", "Row Z says thanks for the souvenir 🎟️", "Never taking a pen again, I'm calling it 🚫"],
-  goals_conceded: ["Leaky as fuck 🚰", "Tighten up at the back 😤", "Defence on holiday 🏖️", "Sieve. Fucking sieve 🕳️", "Wake the fuck up back there ⏰", "Marking? Never heard of her 🤷"],
+  goals_scored: ["LET'S FUCKING GO ⚽🔥", "GET IN 😤", "SIUUUU 🙌", "HE'S HIM 🫵", "Absolute cinema 🎬", "Ice cold 🥶", "Ball don't lie 🎯",
+    "OH MY DAYS 😱", "Ripped the net 💥", "Keeper's still looking 👀", "Fucking clinical 🔪", "Printing points 🖨️", "Pure filth 😮‍💨", "Get the fuck in 🗣️"],
+  assists: ["Bro's cooking 🧑‍🍳", "Silver platter 🍽️", "Playmaker shit 🪄", "Assist merchant 🅰️", "Hawk vision 🦅", "Gift-wrapped 🎁",
+    "Through a keyhole 🪡", "Laser-guided 🛰️", "Pure sauce 🥫", "Fucking architect 📐", "Unselfish king 👑", "Delivered 📦"],
+  clean_sheets: ["Brick wall 🧱", "Shutout 🔒", "Fortress 🏰", "Clean as fuck 🧼", "Iron curtain 🛡️", "Bus parked 🚌", "Fuck all conceded 0️⃣", "Locked down 🔐"],
+  defensive_contribution: ["Dirty work 🦾", "Grafter 💪", "Unsung hero 🫡", "Vacuum cleaner 🧹", "Destroyer mode 🤖", "Every ball his 😤", "Blue-collar points 👷"],
+  bonus: ["Free money 💰", "Bonus bagged 💸", "Ref's favourite 🤑", "Cherry on top 🍒", "Extra smug 😏"],
+  saves: ["Hands like glue 🧤", "Octopus arms 🐙", "Bro's a spider 🕷️", "Saving our asses 🙏", "Fingertips 🖐️"],
+  penalties_saved: ["PEN SAVED 🦸", "Fucking legend 🧤🔥", "Read him like a book 📖", "NOT TODAY 🚫"],
+  yellow_cards: ["Calm down 🟨", "Chill bro 😬", "Tone it down 🫠", "Don't get sent off 🙃"],
+  red_cards: ["Absolute clown 🤡", "Bro what 🟥", "Early shower 🚿", "Selfish prick 😤"],
+  own_goals: ["Wrong fucking goal 🥅", "Who's paying you 🕵️", "Sabotage 🧨", "Bro shot himself 🤡"],
+  penalties_missed: ["Skied it 🚀", "Twelve fucking yards 📏", "Unforgivable 😭", "Row Z 🎟️"],
+  goals_conceded: ["Leaky as fuck 🚰", "Wake up 😤", "Defence on holiday 🏖️", "Fucking sieve 🕳️"],
 };
+/** Special lines for big moments, keyed by the running count (goals, assists, saves) or the bonus awarded. */
+const BIG: Record<string, [number, string[]][]> = { // [at least this many, lines], checked top down
+  goals_scored: [[4, ["FOUR?! Call the police 🚔", "Fucking massacre 🩸"]], [3, ["HAT-TRICK NUCLEAR ☢️", "HAT-TRICK LEGEND 🎩", "Match ball's his ⚽🎩"]],
+    [2, ["BRACE ✌️🔥", "Back for seconds 🍽️", "Two for the king 👑"]]],
+  assists: [[3, ["Assist hat-trick 🪄👑", "Playmaker god 🎮"]], [2, ["Double assist 🎁🎁", "Running the show 🎮"]]],
+  bonus: [[3, ["Man of the match 🏆", "MOTM performance 👑", "Best on the pitch 🐐"]], [2, ["Silver medal 🥈", "Still elite 💸"]], [1, ["Little tip 🪙", "Bonus is bonus 💵"]]],
+  saves: [[9, ["Give him a knighthood 🗡️", "Wall of fucking China 🧱"]], [6, ["Carrying the defence 🎒", "Shot-stopping clinic 🧤🔥"]]],
+};
+const GK_CLEAN = ["Gloves untouchable 🧤🔒", "Nothing past him 🚫", "Clean sheet keeper 🧤"];
+function hype(k: string, val: number, pos: string): string {
+  for (const [n, lines] of BIG[k] ?? []) if (val >= n) return pick(lines);
+  if (k === "clean_sheets" && pos === "GK") return pick(GK_CLEAN);
+  return MINE[k] ? pick(MINE[k]) : "";
+}
 /** For the opponent: grumbling when they gain, gloating when they lose points. */
 const THEIRS_UP: Record<string, string[]> = {
-  goals_scored: ["Fuck. 😒", "Ugh, who asked 🙄", "Lucky bastard 😤", "Of course he did 😑", "Shut up 🙄", "Deflection, doesn't count in my heart 💔",
-    "Flukiest shit I've ever seen 🍀", "Enjoy it while it lasts 😒", "Nobody cares 🥱", "VAR check that shit please 📺"],
-  assists: ["Ugh, an assist. Lame 🥱", "Lucky pass 🙄", "He didn't even mean that 😑", "Whatever, it was a shit pass 🙄"],
-  _: ["Annoying 🙄", "Not ideal 😬", "Ugh 😒", "Whatever 😑", "Pfft 💨", "Doesn't matter, we're still cooking 🧑‍🍳"],
+  goals_scored: ["Fuck 😒", "Who asked 🙄", "Lucky bastard 😤", "Of course 😑", "Shut up 🙄", "Fluke 🍀", "Nobody cares 🥱", "VAR that 📺"],
+  assists: ["Lame 🥱", "Lucky pass 🙄", "Didn't mean it 😑"],
+  _: ["Annoying 🙄", "Not ideal 😬", "Ugh 😒", "Whatever 😑", "Pfft 💨"],
 };
-const THEIRS_DOWN = ["HAHAHA 😂", "Karma 😌", "Get fucked 🤣", "We take those 😂", "Love to see it 😌", "Couldn't happen to a nicer guy 🥰",
-  "Cry about it 😭", "Delicious 😋", "That's what you get 😈", "Absolute bottlejob 🍾"];
+const THEIRS_DOWN = ["HAHAHA 😂", "Karma 😌", "Get fucked 🤣", "We take those 😂", "Love to see it 😌", "Cry about it 😭", "Delicious 😋", "Bottlejob 🍾"];
 
 /** Standard normal CDF (Abramowitz-Stegun). */
 function phi(x: number): number {
@@ -321,7 +308,7 @@ export async function check(gw: number, state: State, pl: Map<number, Player>, s
     let title: string, say = "";
     if (ev.mine && myXi.has(ev.pid)) {
       title = `${ev.d > 0 ? "🟢" : "🔴"} ${signed(ev.d)}  ${p.name}`;
-      if (!ev.lost && MINE[ev.k]) say = pick(MINE[ev.k]);
+      if (!ev.lost) say = hype(ev.k, ev.val, p.pos);
     } else if (ev.mine) {
       title = `⚪ ${signed(ev.d)}  ${p.name} (bench)`;
       what += ", not counting";
@@ -719,4 +706,4 @@ export async function runOnce(previous: State, now: number, fetcher: Fetcher) {
   return { state, alerts, gw, next };
 }
 
-export const internals = { source, players, findInRoster };
+export const internals = { source, players, findInRoster, hype };
