@@ -143,10 +143,8 @@ const BIG: Record<string, [number, string[]][]> = { // [at least this many, line
   bonus: [[3, ["Man of the match 🏆", "MOTM performance 👑", "Best on the pitch 🐐"]], [2, ["Silver medal 🥈", "Still elite 💸"]], [1, ["Little tip 🪙", "Bonus is bonus 💵"]]],
   saves: [[9, ["Give him a knighthood 🗡️", "Wall of fucking China 🧱"]], [6, ["Carrying the defence 🎒", "Shot-stopping clinic 🧤🔥"]]],
 };
-const GK_CLEAN = ["Gloves untouchable 🧤🔒", "Nothing past him 🚫", "Clean sheet keeper 🧤"];
 function hype(k: string, val: number, pos: string): string {
   for (const [n, lines] of BIG[k] ?? []) if (val >= n) return pick(lines);
-  if (k === "clean_sheets" && pos === "GK") return pick(GK_CLEAN);
   return MINE[k] ? pick(MINE[k]) : "";
 }
 /** For the opponent: grumbling when they gain, gloating when they lose points. */
