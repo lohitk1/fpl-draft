@@ -122,7 +122,7 @@ const pick = (l: string[]) => l[Math.floor(Math.random() * l.length)];
 /** Something to say about our own player's points, picked at random so it isn't the same every time. Short on purpose. */
 const MINE: Record<string, string[]> = {
   goals_scored: ["LET'S FUCKING GO ⚽🔥", "GET IN 😤", "SIUUUU 🙌", "HE'S HIM 🫵", "Absolute cinema 🎬", "Ice cold 🥶", "Ball don't lie 🎯",
-    "OH MY DAYS 😱", "Ripped the net 💥", "Keeper's still looking 👀", "Fucking clinical 🔪", "Printing points 🖨️", "Pure filth 😮‍💨", "Get the fuck in 🗣️"],
+    "OH MY DAYS 😱", "Ripped the net 💥", "Keeper's still looking 👀", "Fucking clinical 🔪", "Printing points 🖨️", "Pure filth 😮‍💨", "Get the fuck in 🗣️", "ANKARA MESSI 🇹🇷🐐"],
   assists: ["Bro's cooking 🧑‍🍳", "Silver platter 🍽️", "Playmaker shit 🪄", "Assist merchant 🅰️", "Hawk vision 🦅", "Gift-wrapped 🎁",
     "Through a keyhole 🪡", "Laser-guided 🛰️", "Pure sauce 🥫", "Fucking architect 📐", "Unselfish king 👑", "Delivered 📦"],
   clean_sheets: ["Brick wall 🧱", "Shutout 🔒", "Fortress 🏰", "Clean as fuck 🧼", "Iron curtain 🛡️", "Bus parked 🚌", "Fuck all conceded 0️⃣", "Locked down 🔐"],
@@ -138,7 +138,7 @@ const MINE: Record<string, string[]> = {
 };
 /** Special lines for big moments, keyed by the running count (goals, assists, saves) or the bonus awarded. */
 const BIG: Record<string, [number, string[]][]> = { // [at least this many, lines], checked top down
-  goals_scored: [[4, ["FOUR?! Call the police 🚔", "Fucking massacre 🩸"]], [3, ["HAT-TRICK NUCLEAR ☢️", "HAT-TRICK LEGEND 🎩", "Match ball's his ⚽🎩"]],
+  goals_scored: [[4, ["FOUR?! Call the police 🚔"]], [3, ["HAT-TRICK NUCLEAR ☢️", "HAT-TRICK LEGEND 🎩"]],
     [2, ["BRACE ✌️🔥", "Back for seconds 🍽️", "Two for the king 👑"]]],
   assists: [[3, ["Assist hat-trick 🪄👑", "Playmaker god 🎮"]], [2, ["Double assist 🎁🎁", "Running the show 🎮"]]],
   bonus: [[3, ["Man of the match 🏆", "MOTM performance 👑", "Best on the pitch 🐐"]], [2, ["Silver medal 🥈", "Still elite 💸"]], [1, ["Little tip 🪙", "Bonus is bonus 💵"]]],
