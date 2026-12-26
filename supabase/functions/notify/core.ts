@@ -124,7 +124,7 @@ const MINE: Record<string, string[]> = {
   goals_scored: ["LET'S FUCKING GO ⚽🔥", "GET IN 😤", "SIUUUU 🙌", "HE'S HIM 🫵", "Absolute cinema 🎬", "Ice cold 🥶", "Ball don't lie 🎯",
     "OH MY DAYS 😱", "Ripped the net 💥", "Keeper's still looking 👀", "Fucking clinical 🔪", "Printing points 🖨️", "Pure filth 😮‍💨", "Get the fuck in 🗣️", "ANKARA MESSI 🐐"],
   assists: ["Silver platter 🍽️", "Playmaker shit 🪄", "Hawkeye vision 👁️", "Laser pass 🎯", "What a ball 🔥", "Defence-splitter 🔪", "Picked him out 👀", "Teed him up ⛳"],
-  clean_sheets: ["Brick wall 🧱", "Shutout 🔒", "Fortress 🏰", "Clean as fuck 🧼", "Iron curtain 🛡️", "Bus parked 🚌", "Fuck all conceded 0️⃣", "Locked down 🔐"],
+  clean_sheets: ["Brick wall 🧱", "Shutout 🔒", "Fortress 🏰", "Iron curtain 🛡️", "Bus parked 🚌", "Locked down 🔐"],
   defensive_contribution: ["Dirty work 🦾", "Grafter 💪", "Unsung hero 🫡", "Vacuum cleaner 🧹", "Destroyer mode 🤖", "Every ball his 😤", "Blue-collar points 👷"],
   bonus: ["Free money 💰", "Bonus bagged 💸", "Ref's favourite 🤑", "Cherry on top 🍒", "Extra smug 😏"],
   saves: ["Hands like glue 🧤", "Octopus arms 🐙", "Bro's a spider 🕷️", "Saving our asses 🙏", "Fingertips 🖐️"],
