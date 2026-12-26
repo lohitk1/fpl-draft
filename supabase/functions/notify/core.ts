@@ -239,6 +239,8 @@ export async function check(gw: number, state: State, pl: Map<number, Player>, s
       const d = pt - (old[k]?.[0] ?? 0);
       if (d === 0) continue;
       if (!mine && k === "minutes") continue; // their appearances are noise
+      // the lineup alert already said who starts: skip a starter's +1 appearance point, keep 60+ minutes and sub appearances
+      if (k === "minutes" && d > 0 && pt < 2 && (e.stats?.starts ?? 0) > 0) continue;
       evs.push({ mine, pid, k, d, val });
     }
     // points that vanished entirely (e.g. clean sheet lost): stat present before, gone now
