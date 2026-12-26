@@ -132,7 +132,7 @@ const MINE: Record<string, string[]> = {
   red_cards: ["Absolute clown 🤡", "Bro what 🟥", "Selfish prick 😤"],
   own_goals: ["Wrong fucking goal 🥅", "Who's paying you 🕵️", "Sabotage 🧨", "Bro shot himself 🤡"],
   penalties_missed: ["Skied it 🚀", "Twelve fucking yards 📏", "Unforgivable 😭", "Row Z 🎟️"],
-  goals_conceded: ["Leaky as fuck 🚰", "Wake up 😤", "Defence on holiday 🏖️", "Fucking sieve 🕳️"],
+  goals_conceded: ["Leaky as fuck 🚰", "Wake up 😤", "Defence on holiday 🏖️"],
 };
 /** Special lines for big moments, keyed by the running count (goals, assists, saves) or the bonus awarded. */
 const BIG: Record<string, [number, string[]][]> = { // [at least this many, lines], checked top down
