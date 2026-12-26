@@ -9,7 +9,10 @@ const TZ = "America/Los_Angeles";
 const DRAFT = "https://draft.premierleague.com/api/";
 const FIXTURES = "https://fantasy.premierleague.com/api/fixtures/"; // full season; same team ids
 
+const ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/"; // public, no key: XIs appear about an hour before kickoff
+
 const KICKOFF_LEAD = 5 * 60;
+const LINEUP_LEAD = 75 * 60; // start looking for the official team sheets this long before kickoff
 const LINEUP_CHECK_LEAD = 3600;
 const REMIND_BEFORE: Record<string, [number, string]> = { waivers_time: [6 * 3600, "6h"], deadline_time: [3 * 3600, "3h"] };
 const LIVE_AFTER = 3 * 3600;
@@ -55,6 +58,7 @@ function source(fetcher: Fetcher) {
     transactions: () => get(DRAFT + `draft/league/${LEAGUE_ID}/transactions`),
     fixtures: () => get(FIXTURES),
     mainBootstrap: () => get("https://fantasy.premierleague.com/api/bootstrap-static/"),
+    espn: (path: string) => get(ESPN + path),
   };
 }
 type Source = ReturnType<typeof source>;
@@ -438,6 +442,124 @@ export async function kickoffs(gw: number, state: State, pl: Map<number, Player>
   return out;
 }
 
+/** Lower-case ASCII words of a name, so "Kadıoğlu" and "Kadioglu" compare equal. */
+const words = (s: string) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/ı/g, "i").replace(/ø/g, "o").replace(/æ/g, "ae").replace(/ß/g, "ss").replace(/ł/g, "l").replace(/đ/g, "d")
+    .split(/[^a-z]+/).filter(Boolean);
+
+/** FPL team names that ESPN spells differently. Anything else is matched by its FPL name. */
+const ESPN_TEAM: Record<string, string> = {
+  MUN: "manchester united", MCI: "manchester city", TOT: "tottenham", NFO: "nottingham", WOL: "wolverhampton", WHU: "west ham",
+};
+const espnDate = (t: number) => new Date(t * 1000).toISOString().slice(0, 10).replace(/-/g, "");
+
+/** Every word of ESPN's name is in the FPL full name (one-word names must equal the web name), or same surname and first initial. */
+function strictMatch(e: any, r: any): boolean {
+  const w = words(r.athlete?.displayName ?? "");
+  if (!w.length) return false;
+  const full = new Set(words(`${e.first_name} ${e.second_name}`));
+  if (w.every((x) => full.has(x)) && (w.length > 1 || x1(w[0], e))) return true;
+  return w.at(-1) === words(e.web_name.replace(/^.*\./, "")).at(-1) && w[0][0] === words(e.first_name)[0]?.[0];
+}
+
+/** ESPN's roster entry for an FPL player: every word of ESPN's name is in the FPL full name, or same surname and first initial. Only a single clear match counts. */
+function findInRoster(e: any, roster: any[], teammates: any[] = []): any | undefined {
+  const strict = (r: any) => strictMatch(e, r);
+  const web = words(e.web_name.replace(/^.*\./, ""));
+  // nicknames: FPL "Costinha" or "Fatawu" inside ESPN's name, as long as that entry isn't a teammate's (Jacob Murphy, Jordan Pickford)
+  const loose = (r: any) => {
+    const w = new Set(words(r.athlete?.displayName ?? ""));
+    return web.length > 0 && web.every((x) => w.has(x)) && !teammates.some((t) => t.id !== e.id && strictMatch(t, r));
+  };
+  for (const test of [strict, loose]) {
+    const hits = roster.filter(test);
+    if (hits.length === 1) return hits[0];
+    if (hits.length > 1) return undefined;
+  }
+  return undefined;
+}
+const x1 = (w: string, e: any) => words(e.web_name.replace(/^.*\./, "")).join(" ") === w; // one-word names (e.g. "Rayan") must equal the FPL web name
+
+/**
+ * Lineup alert, sent as soon as ESPN shows both official XIs (about an hour before kickoff, after our deadline):
+ * which of our players start, who an auto-sub would bring on for those who don't, and the opponent's players in that match.
+ */
+export async function lineups(gw: number, state: State, pl: Map<number, Player>, src: Source, now: number): Promise<Alert[]> {
+  const gwPicks = await picks(src, MY_ENTRY_ID, gw);
+  if (!gwPicks) return [];
+  const done: number[] = (state._lu ??= []);
+  const bs = await src.bootstrap();
+  const el = new Map<number, any>(bs.elements.map((e: any) => [e.id, e]));
+  const teams = new Map<number, any>(bs.teams.map((t: any) => [t.id, t]));
+  const sorted = [...gwPicks].sort((a, b) => a.position - b.position);
+  const xi = new Set<number>(sorted.filter((p) => p.position <= 11).map((p) => p.element));
+  const bench = sorted.filter((p) => p.position > 11).map((p) => p.element);
+  const opp = await myMatch(src, gw);
+  const oppXi = opp ? await startingXi(src, opp.entry, gw) : [];
+  const nm = (i: number) => pl.get(i)?.name ?? `#${i}`;
+  const out: Alert[] = [];
+  for (const fx of await src.fixtures()) {
+    if (fx.event !== gw || !fx.kickoff_time || done.includes(fx.id)) continue;
+    const ko = ts(fx.kickoff_time);
+    if (fx.started || now >= ko) { done.push(fx.id); continue; } // too late: the kickoff alert takes over
+    if (now < ko - LINEUP_LEAD) continue;
+    const inFx = (i: number) => [fx.team_h, fx.team_a].includes(pl.get(i)?.teamId ?? -1);
+    const mine = sorted.map((p) => p.element).filter(inFx), theirs = oppXi.filter(inFx);
+    if (!mine.length && !theirs.length) { done.push(fx.id); continue; }
+
+    let rosters: Record<number, any[]>;
+    try {
+      const board = await src.espn(`scoreboard?dates=${espnDate(ko)}`);
+      const isTeam = (fplTeam: number, c: any) => {
+        const t = teams.get(fplTeam);
+        return words(c?.team?.displayName ?? "").join(" ").includes(ESPN_TEAM[t?.short_name] ?? words(t?.name ?? "?").join(" "));
+      };
+      const ev = (board.events ?? []).find((e: any) => {
+        const cs = e.competitions?.[0]?.competitors ?? [];
+        return Math.abs(ts(e.date) - ko) < 900 && isTeam(fx.team_h, cs.find((c: any) => c.homeAway === "home")) &&
+          isTeam(fx.team_a, cs.find((c: any) => c.homeAway === "away"));
+      });
+      if (!ev) continue;
+      const sum = await src.espn(`summary?event=${ev.id}`);
+      const side = (h: string) => (sum.rosters ?? []).find((r: any) => r.homeAway === h)?.roster ?? [];
+      rosters = { [fx.team_h]: side("home"), [fx.team_a]: side("away") };
+    } catch (e) {
+      console.error(`lineups: ${e}`);
+      continue; // ESPN down: try again next minute
+    }
+    const starters = (t: number) => rosters[t].filter((r: any) => r.starter).length;
+    if (starters(fx.team_h) < 11 || starters(fx.team_a) < 11) continue; // not announced yet
+    done.push(fx.id);
+
+    // "start", "sub" (on the bench), or "absent" (not in the squad list, or a name we couldn't match: said so in the alert)
+    const status = (i: number): "start" | "sub" | "absent" => {
+      const r = findInRoster(el.get(i), rosters[pl.get(i)!.teamId] ?? [], bs.elements.filter((x: any) => x.team === pl.get(i)!.teamId));
+      return !r ? "absent" : r.starter ? "start" : "sub";
+    };
+    const why = (i: number) => (status(i) === "sub" ? "on the bench" : "not in the squad list");
+    const lines: string[] = [];
+    const starting = mine.filter((i) => xi.has(i) && status(i) === "start").map(nm);
+    if (starting.length) lines.push(`✅ Starting: ${starting.join(", ")}`);
+    const cur = new Set<number>(state._xi ?? xi);
+    const skip = new Set<number>([...(state._subs ?? []), ...(state._nostart ?? [])]);
+    for (const i of mine.filter((i) => xi.has(i) && status(i) !== "start")) {
+      const sub = autoSub(i, cur, bench, skip, pl);
+      const subNote = sub === null ? "no valid auto-sub" : `${nm(sub)} comes in only if he plays 0 minutes; a cameo blocks it`;
+      lines.push(`❌ NOT STARTING: ${nm(i)}, ${why(i)} (${subNote})`);
+    }
+    const benchHere = mine.filter((i) => !xi.has(i));
+    if (benchHere.length) lines.push(`🪑 Our bench: ${benchHere.map((i) => `${nm(i)} (${status(i) === "start" ? "STARTING" : why(i)})`).join(", ")}`);
+    if (theirs.length && opp) {
+      const s = theirs.filter((i) => status(i) === "start").map(nm), n = theirs.filter((i) => status(i) !== "start").map((i) => `${nm(i)} (${why(i)})`);
+      lines.push(`👀 ${opp.name}: ${[s.length ? `starting ${s.join(", ")}` : "", n.length ? `NOT starting ${n.join(", ")}` : ""].filter(Boolean).join("; ")}`);
+    }
+    const h = teams.get(fx.team_h)?.short_name ?? "?", a = teams.get(fx.team_a)?.short_name ?? "?";
+    out.push([`📋 Lineups out: ${h} v ${a} (kickoff ${clock(ko)})`, lines.join("\n")]);
+  }
+  return out;
+}
+
 /** Id of the most recent unfinished gameweek whose waiver deadline has passed. */
 async function lastWaiverEvent(src: Source, now: number): Promise<number | null> {
   let best: [number, number] | null = null;
@@ -511,6 +633,10 @@ export async function nextWake(gw: number, state: State, src: Source, now: numbe
     if (f.finished) continue;
     if (start <= now && now <= end) poll = [LIVE_INTERVAL, "match in progress"];
     else if (start > now) events.push([start, "next kickoff alert"]);
+    if (!(state._lu ?? []).includes(f.id) && !f.started) {
+      if (ko - LINEUP_LEAD <= now && now < ko) poll ??= [LIVE_INTERVAL, "waiting for team sheets"];
+      else if (ko - LINEUP_LEAD > now) events.push([ko - LINEUP_LEAD, "lineup alert"]);
+    }
   }
   if (!poll && lastEnd && lastEnd <= now && now < lastEnd + SETTLE_MAX && !(`_final${gw}` in state)) poll = [SETTLE_POLL, "waiting for full-time result"];
   for (const ev of (await src.bootstrap()).events.data) {
@@ -548,6 +674,7 @@ export async function runOnce(previous: State, now: number, fetcher: Fetcher) {
   const pl = await players(src);
   const alerts = [
     ...await reminders(state, pl, src, now),
+    ...await lineups(gw, state, pl, src, now),
     ...await kickoffs(gw, state, pl, src, now),
     ...await waiverResults(state, pl, src, now),
     ...await lineupCheck(state, pl, src, now),
@@ -558,4 +685,4 @@ export async function runOnce(previous: State, now: number, fetcher: Fetcher) {
   return { state, alerts, gw, next };
 }
 
-export const internals = { source, players };
+export const internals = { source, players, findInRoster };

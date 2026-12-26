@@ -21,7 +21,8 @@ async function db(path: string, init: RequestInit = {}) {
 }
 
 const fetchJson: Fetcher = async (url) => {
-  const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(30_000) });
+  const ua = url.includes("espn.com") ? "fpl-notify" : "Mozilla/5.0"; // ESPN's public API needs no browser header
+  const r = await fetch(url, { headers: { "User-Agent": ua }, signal: AbortSignal.timeout(30_000) });
   if (!r.ok) {
     await r.body?.cancel();
     throw new Error(`${r.status} from ${url}`);
