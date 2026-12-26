@@ -125,7 +125,7 @@ const MINE: Record<string, string[]> = {
     "OH MY DAYS 😱", "Ripped the net 💥", "Keeper's still looking 👀", "Fucking clinical 🔪", "Printing points 🖨️", "Pure filth 😮‍💨", "Get the fuck in 🗣️", "ANKARA MESSI 🐐"],
   assists: ["Silver platter 🍽️", "Playmaker shit 🪄", "Hawkeye vision 👁️", "Laser pass 🎯", "What a ball 🔥", "Defence-splitter 🔪", "Picked him out 👀", "Teed him up ⛳"],
   clean_sheets: ["Brick wall 🧱", "Shutout 🔒", "Fortress 🏰", "Iron curtain 🛡️", "Bus parked 🚌", "Locked down 🔐"],
-  defensive_contribution: ["Dirty work 🦾", "Grafter 💪", "Unsung hero 🫡", "Vacuum cleaner 🧹", "Destroyer mode 🤖", "Every ball his 😤", "Blue-collar points 👷"],
+  defensive_contribution: ["Dirty work 🦾", "Vacuum cleaner 🧹", "Destroyer mode 🤖"],
   saves: ["Cat-like reflexes 🐈", "Denied 🚫", "Daylight robbery 💰", "Fully stretched 🤸", "Reflexes on another level ⚡", "No chance mate 🙅"],
   penalties_saved: ["PEN SAVED 🦸", "Fucking legend 🧤🔥", "Read him like a book 📖", "NOT TODAY 🚫"],
   yellow_cards: ["Calm down 🟨", "Chill bro 😬", "Tone it down 🫠", "Don't get sent off 🙃"],
