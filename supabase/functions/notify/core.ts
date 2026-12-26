@@ -122,7 +122,7 @@ const pick = (l: string[]) => l[Math.floor(Math.random() * l.length)];
 /** Something to say about our own player's points, picked at random so it isn't the same every time. Short on purpose. */
 const MINE: Record<string, string[]> = {
   goals_scored: ["LET'S FUCKING GO ⚽🔥", "GET IN 😤", "SIUUUU 🙌", "HE'S HIM 🫵", "Absolute cinema 🎬", "Ice cold 🥶", "Ball don't lie 🎯",
-    "OH MY DAYS 😱", "Ripped the net 💥", "Keeper's still looking 👀", "Fucking clinical 🔪", "Printing points 🖨️", "Pure filth 😮‍💨", "Get the fuck in 🗣️", "ANKARA MESSI 🇹🇷🐐"],
+    "OH MY DAYS 😱", "Ripped the net 💥", "Keeper's still looking 👀", "Fucking clinical 🔪", "Printing points 🖨️", "Pure filth 😮‍💨", "Get the fuck in 🗣️", "ANKARA MESSI 🐐"],
   assists: ["Bro's cooking 🧑‍🍳", "Silver platter 🍽️", "Playmaker shit 🪄", "Assist merchant 🅰️", "Hawk vision 🦅", "Gift-wrapped 🎁",
     "Through a keyhole 🪡", "Laser-guided 🛰️", "Pure sauce 🥫", "Fucking architect 📐", "Unselfish king 👑", "Delivered 📦"],
   clean_sheets: ["Brick wall 🧱", "Shutout 🔒", "Fortress 🏰", "Clean as fuck 🧼", "Iron curtain 🛡️", "Bus parked 🚌", "Fuck all conceded 0️⃣", "Locked down 🔐"],
