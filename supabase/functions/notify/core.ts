@@ -139,7 +139,7 @@ const BIG: Record<string, [number, string[]][]> = { // [at least this many, line
   goals_scored: [[4, ["FOUR?! Call the police 🚔"]], [3, ["HAT-TRICK NUCLEAR ☢️", "HAT-TRICK LEGEND 🎩"]],
     [2, ["BRACE ✌️🔥", "Back for seconds 🍽️", "Two for the king 👑", "Brace, he's heating up 🌶️"]]],
   assists: [[3, ["Assist hat-trick 🎩", "Triple assist demolition 💣"]], [2, ["DOUBLE ASSIST, HE'S COOKING 🔥", "Assist brace ✌️🪄"]]],
-  bonus: [[3, ["Man of the match 🏆", "MOTM performance 👑", "Best on the pitch 🐐"]], [2, ["Silver medal 🥈", "Still elite 💸"]], [1, ["Little tip 🪙", "Bonus is bonus 💵", "Free money 💰", "Bonus bagged 💸", "Ref's favourite 🤑", "Cherry on top 🍒", "Extra smug 😏"]]],
+  bonus: [[3, ["Man of the match 🏆", "MOTM performance 👑", "Best on the pitch 🐐"]], [2, ["Silver MOTM 🥈", "Second best on the pitch 🥈"]], [1, ["Free money 💰", "Bonus bagged 💸", "Cherry on top 🍒"]]],
   saves: [[9, ["Prime De Gea 🧤🔥", "Peak Buffon 🐐", "Unbeatable today ⛔"]], [6, ["Keeper's on fire 🔥", "One-man wall 🧱", "Saving our season 🙏"]]],
 };
 function hype(k: string, val: number, pos: string): string {
