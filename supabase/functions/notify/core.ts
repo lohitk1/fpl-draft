@@ -139,7 +139,7 @@ const MINE: Record<string, string[]> = {
 const BIG: Record<string, [number, string[]][]> = { // [at least this many, lines], checked top down
   goals_scored: [[4, ["FOUR?! Call the police 🚔"]], [3, ["HAT-TRICK NUCLEAR ☢️", "HAT-TRICK LEGEND 🎩"]],
     [2, ["BRACE ✌️🔥", "Back for seconds 🍽️", "Two for the king 👑", "Brace, he's heating up 🌶️"]]],
-  assists: [[3, ["Assist hat-trick 🎩", "Triple assist demolition 💣"]], [2, ["Double assist 🔥", "Assist brace ✌️🪄"]]],
+  assists: [[3, ["Assist hat-trick 🎩", "Triple assist demolition 💣"]], [2, ["DOUBLE ASSIST, HE'S COOKING 🔥", "Assist brace ✌️🪄"]]],
   bonus: [[3, ["Man of the match 🏆", "MOTM performance 👑", "Best on the pitch 🐐"]], [2, ["Silver medal 🥈", "Still elite 💸"]], [1, ["Little tip 🪙", "Bonus is bonus 💵"]]],
   saves: [[9, ["Give him a knighthood 🗡️", "Wall of fucking China 🧱"]], [6, ["Carrying the defence 🎒", "Shot-stopping clinic 🧤🔥"]]],
 };
