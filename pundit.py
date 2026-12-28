@@ -7,6 +7,7 @@ Output: data/pundit/gw<first>_<date>/
                       pts_weighted  = pts_if_starts * start probability (toggle OFF, the site's default view)
   clean_sheets.csv  clean sheet % per team and fixture (cs_source says where the site got it, e.g. "odds")
   lineups.csv       predicted line-ups (starting 11 + potential starters) with start % and FPL injury news
+  lineups_fplcopilot.csv  second opinion: FPL Copilot's predicted XI + bench with expected minutes (xmins) and xPts
   fdr.csv           official FPL fixture difficulty (1-5, lower = easier), from the FPL API, not Pundit
   squad.csv         the user's squad for the first gameweek, combining all of the above
 Points are standard FPL, NOT this league's draft scoring. Use as a relative ranking only.
@@ -20,6 +21,7 @@ SITE = "https://www.fantasyfootballpundit.com/"
 URL = SITE + "fpl-points-predictor/"
 CS_URL = SITE + "premier-league-clean-sheet-odds/"
 LINEUP_URL = SITE + "fantasy-premier-league-team-news/"
+COPILOT_URL = "https://fplcopilot.com/predicted-lineups"
 OUT = pathlib.Path(__file__).parent / "data" / "pundit"
 
 
@@ -107,6 +109,24 @@ def lineups(page, names, boot):
     return out
 
 
+def copilot_lineups(page, boot):
+    """FPL Copilot predicted XI/bench (embedded JSON): name, expected minutes and its own xPts per player."""
+    team_ids = {t["short_name"]: t["id"] for t in boot["teams"]}
+    data = embedded(page, '{"lineups":{"gw"', "lineups")[0]["lineups"]
+    out = []
+    for t in data["teams"]:
+        squad = [e for e in boot["elements"] if e["team"] == team_ids[t["team"]]]
+        for section in ("xi", "bench"):
+            for p in t[section]:
+                e = find_player(p["name"], p["name"], squad)
+                out.append({"gw": data["gw"], "team": t["team"], "section": section.upper(), "formation": t["formation"],
+                            "opponent": " + ".join(t["opponents"]), "name": p["name"], "pos": p["position"],
+                            "xmins": round(p["xmins"]), "xpts": p["xpts"],
+                            "draft_id": e["id"] if e else "", "status": e["status"] if e else "",
+                            "news": e["news"] if e else ""})
+    return out
+
+
 def official_fdr(boot, first, last):
     short = {t["id"]: t["short_name"] for t in boot["teams"]}
     out = []
@@ -119,23 +139,25 @@ def official_fdr(boot, first, last):
     return out
 
 
-def squad(boot, points, cs, lines, fdr, gw):
+def squad(boot, points, cs, lines, fdr, gw, cop):
     """One row per player in the user's squad for gameweek `gw`."""
     el = {e["id"]: e for e in boot["elements"]}
     short = {t["id"]: t["short_name"] for t in boot["teams"]}
     pos = {t["id"]: t["singular_name_short"] for t in boot["element_types"]}
     pts = {p["draft_id"]: p for p in points}
     line = {r["draft_id"]: r for r in lines}
+    copy = {r["draft_id"]: r for r in cop}
     out = []
     for pid in league.my_squad_ids():
         e = el[pid]
         team = short[e["team"]]
-        p, l = pts.get(pid, {}), line.get(pid, {})
+        p, l, c = pts.get(pid, {}), line.get(pid, {}), copy.get(pid, {})
         out.append({
             "name": e["web_name"], "team": team, "pos": pos[e["element_type"]],
             "opponent": " + ".join(r["opponent"] for r in fdr if r["gw"] == gw and r["team"] == team),
             "pts_weighted": p.get("pts_weighted", ""), "pts_if_starts": p.get("pts_if_starts", ""),
             "start_pct": l.get("start_pct", ""), "lineup": l.get("section", "not listed"),
+            "copilot": c.get("section", "not listed"), "copilot_xmins": c.get("xmins", ""),
             "cs_pct": " + ".join(str(r["cs_pct"]) for r in cs if r["gw"] == gw and r["team"] == team),
             "fdr": " + ".join(str(r["fdr"]) for r in fdr if r["gw"] == gw and r["team"] == team),
             "news": e["news"],
@@ -198,8 +220,10 @@ def main():
     fdr = official_fdr(boot, first, wanted[-1])
     write(snap / "clean_sheets.csv", cs)
     write(snap / "lineups.csv", lines)
+    cop = copilot_lineups(get(COPILOT_URL), boot)
+    write(snap / "lineups_fplcopilot.csv", cop)
     write(snap / "fdr.csv", fdr)
-    write(snap / "squad.csv", squad(boot, points[first], cs, lines, fdr, first))
+    write(snap / "squad.csv", squad(boot, points[first], cs, lines, fdr, first, cop))
     (snap / "all_horizons.json").write_text(json.dumps(
         {"fetched": datetime.datetime.utcnow().isoformat() + "Z", "rows": rows}))
 
