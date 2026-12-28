@@ -1,0 +1,16 @@
+name,team,pos,opponent,pts_weighted,pts_if_starts,start_pct,lineup,cs_pct,fdr,news
+Kinsky,TOT,GKP,BHA(H),3.409,3.588,95,XI,26.3,4,
+Kelleher,BRE,GKP,COV(A),,,,not listed,30.8,2,
+Elvedi,LEE,DEF,HUL(A),4.112,4.569,80,XI,44.4,3,
+Ajer,BRE,DEF,COV(A),3.421,3.801,90,XI,30.8,2,
+F.Kadıoğlu,BHA,DEF,TOT(A),3.003,3.754,70,XI,25.0,3,
+J.Timber,ARS,DEF,FUL(A),2.232,4.464,60,XI,40.0,2,
+Robertson,TOT,DEF,BHA(H),2.145,3.064,70,XI,26.3,4,
+B.Fernandes,MUN,MID,SUN(H),6.302,7.002,90,XI,40.0,2,
+Madueke,ARS,MID,FUL(A),4.733,5.259,80,XI,40.0,2,
+Rudoni,COV,MID,BRE(H),3.587,5.125,70,XI,16.7,3,
+Damsgaard,BRE,MID,COV(A),3.143,4.49,70,XI,30.8,2,
+Hinshelwood,BHA,MID,TOT(A),2.682,4.47,80,XI,25.0,3,
+Fernandez-Pardo,NEW,FWD,NFO(H),3.755,4.694,70,XI,30.8,2,
+Igor Jesus,NFO,FWD,NEW(A),1.265,4.216,40,potential,22.2,3,
+McBurnie,HUL,FWD,LEE(H),,,,not listed,20.0,3,Thigh injury - Unknown return date
