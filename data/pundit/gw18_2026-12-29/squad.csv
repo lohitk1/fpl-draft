@@ -1,0 +1,16 @@
+name,team,pos,opponent,pts_weighted,pts_if_starts,start_pct,lineup,copilot,copilot_xmins,starting11,sportsmole,xi_votes_of_4,cs_pct,fdr,news
+Kinsky,TOT,GKP,BHA(H),3.349,3.525,95,XI,XI,88,1,1,4,25.0,4,
+Kelleher,BRE,GKP,COV(A),,,,not listed,XI,57,1,,2,32.3,2,
+Ajer,BRE,DEF,COV(A),3.639,4.044,90,XI,XI,87,1,,3,32.3,2,
+Elvedi,LEE,DEF,HUL(A),3.431,4.288,80,XI,XI,84,1,1,4,42.0,3,
+J.Timber,ARS,DEF,FUL(A),2.839,4.731,60,XI,not listed,,,,1,44.4,2,
+F.Kadıoğlu,BHA,DEF,TOT(A),2.832,4.046,70,XI,XI,66,1,1,4,28.6,3,
+Robertson,TOT,DEF,BHA(H),2.101,3.001,70,XI,BENCH,40,1,,2,25.0,4,
+B.Fernandes,MUN,MID,SUN(H),6.565,7.294,90,XI,XI,88,1,1,4,40.0,2,
+Madueke,ARS,MID,FUL(A),4.488,5.61,80,XI,XI,50,1,,3,44.4,2,
+Hinshelwood,BHA,MID,TOT(A),4.097,5.121,80,XI,XI,78,,1,3,28.6,3,
+Rudoni,COV,MID,BRE(H),3.417,4.882,70,XI,XI,73,1,,3,16.7,3,
+Damsgaard,BRE,MID,COV(A),3.204,4.577,70,XI,XI,66,1,,3,32.3,2,
+Fernandez-Pardo,NEW,FWD,NFO(H),3.286,4.695,70,XI,XI,76,,,2,32.3,2,
+Welbeck,CHE,FWD,IPS(A),2.094,5.236,40,potential,BENCH,41,,1,1,36.4,2,
+McBurnie,HUL,FWD,LEE(H),,,,not listed,not listed,,,,0,22.2,3,Thigh injury - Unknown return date

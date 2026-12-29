@@ -1,0 +1,399 @@
+draft_id,team,name,pundit,copilot,starting11,sportsmole,xi_votes
+452,ARS,Bruno G.,1,1,1,,3
+554,ARS,Christos Tzolis,1,1,1,,3
+1,ARS,David Raya,1,1,1,,3
+13,ARS,Declan Rice,1,1,1,,3
+4,ARS,Gabriel,1,1,1,,3
+26,ARS,Kai Havertz,1,1,1,,3
+15,ARS,Martin Ødegaard,1,1,1,,3
+16,ARS,Noni Madueke,1,1,1,,3
+6,ARS,William Saliba,1,1,1,,3
+10,ARS,Benjamin White,0,1,1,,2
+8,ARS,Riccardo Calafiori,1,1,,,2
+31,ARS,Ezri Konsa,0,,1,,1
+5,ARS,Jurriën Timber,1,,,,1
+2,ARS,Arrizabalaga,,0,,,0
+14,ARS,Eberechi Eze,0,,,,0
+19,ARS,Martín Zubimendi,0,,,,0
+20,ARS,Max Dowman,0,0,,,0
+17,ARS,Mikel Merino,0,0,,,0
+7,ARS,Myles Lewis-Skelly,0,,,,0
+9,ARS,Piero Hincapie,0,0,,,0
+25,ARS,Viktor Gyökeres,0,,,,0
+47,AVL,Boubacar Kamara,1,1,1,1,4
+41,AVL,Emiliano Buendía,1,1,1,1,4
+36,AVL,Ian Maatsen,1,1,1,1,4
+53,AVL,Johan Manzambi,1,1,1,1,4
+45,AVL,John McGinn,1,1,1,1,4
+32,AVL,Matty Cash,1,1,1,1,4
+166,AVL,Nicolas Jackson,1,1,1,1,4
+630,AVL,Taylor Harwood-Bellis,1,1,1,1,4
+597,AVL,Zion Suzuki,1,1,1,1,4
+46,AVL,Ross Barkley,0,1,1,1,3
+34,AVL,Pau,1,0,,1,2
+611,AVL,Aaron Wan-Bissaka,0,,1,,1
+52,AVL,Alysson,1,,,,1
+33,AVL,Tyrone Mings,0,1,,,1
+582,AVL,Brian Madjo,0,,,,0
+51,AVL,George Hemmings,0,,,,0
+631,AVL,Ibrahim Mbaye,0,0,,,0
+37,AVL,Lindelöf,,0,,,0
+29,AVL,M.Bizot,,0,,,0
+596,AVL,Matteo Ruggeri,0,,,,0
+109,BHA,Bart Verbruggen,1,1,1,1,4
+138,BHA,Charalampos Kostoulas,1,1,1,1,4
+127,BHA,Diego Gomez,1,1,1,1,4
+113,BHA,Ferdi Kadıoğlu,1,1,1,1,4
+632,BHA,José María Andrés,1,1,1,1,4
+504,BHA,Luka Vuskovic,1,1,1,1,4
+115,BHA,Maxim De Cuyper,1,1,1,1,4
+114,BHA,Olivier Boscagli,1,1,1,1,4
+124,BHA,Pascal Groß,1,1,1,1,4
+123,BHA,Jack Hinshelwood,1,1,,1,3
+328,BHA,Pascal Struijk,1,1,,1,3
+116,BHA,Dunk,,,1,,1
+129,BHA,Yasin Ayari,0,0,1,,1
+125,BHA,Georginio,0,,,,0
+613,BHA,Jaouen Hadjam,0,,,,0
+119,BHA,João Pedro Costinha,0,0,,,0
+130,BHA,Mats Wieffer,0,0,,,0
+120,BHA,Michael Svoboda,0,,,,0
+111,BHA,Steele,,0,,,0
+122,BHA,Yankuba Minteh,0,,,,0
+64,BOU,Adam Smith,1,1,1,,3
+555,BOU,António João Silva,1,1,1,,3
+79,BOU,Evanilson,1,1,1,,3
+60,BOU,James Hill,1,1,1,,3
+70,BOU,Justin Kluivert,1,1,1,,3
+68,BOU,Marcus Tavernier,1,1,1,,3
+67,BOU,Rayan,1,1,1,,3
+73,BOU,Tyler Adams,1,1,1,,3
+57,BOU,Đorđe Petrović,1,1,1,,3
+69,BOU,Alex Scott,1,1,,,2
+62,BOU,Bafodé Diakité,0,1,,,1
+66,BOU,Julio Soler,1,,,,1
+75,BOU,Ryan Christie,0,0,1,,1
+61,BOU,Truffert,,,1,,1
+77,BOU,Amine Adli,0,0,,,0
+74,BOU,David Brooks,0,,,,0
+58,BOU,Forster,,0,,,0
+78,BOU,Junior Kroupi.Jr,0,0,,,0
+71,BOU,Lewis Cook,0,,,,0
+81,BOU,Álvaro Rodríguez,0,,,,0
+105,BRE,Jaidon Anthony,1,1,1,,3
+86,BRE,Keane Lewis-Potter,1,1,1,,3
+87,BRE,Kristoffer Ajer,1,1,1,,3
+556,BRE,Mamadou Sangaré,1,1,1,,3
+88,BRE,Michael Kayode,1,1,1,,3
+96,BRE,Mikkel Damsgaard,1,1,1,,3
+95,BRE,O.Dango,1,1,1,,3
+85,BRE,Sepp Van den Berg,1,1,1,,3
+106,BRE,Thiago,1,1,1,,3
+98,BRE,Vitaly Janelt,1,1,1,,3
+82,BRE,Kelleher,,1,1,,2
+83,BRE,Hákon Rafn Valdimarsson,1,,,,1
+661,BRE,Balcombe,,0,,,0
+620,BRE,El Hadji Malick Diouf,0,0,,,0
+100,BRE,Fábio Carvalho,0,,,,0
+94,BRE,Kevin Schade,0,0,,,0
+97,BRE,Mathias Jensen,0,,,,0
+102,BRE,Yehor Yarmoliuk,0,0,,,0
+154,CHE,Cole Palmer,1,1,1,1,4
+28,CHE,Emiliano Martinez,1,1,1,1,4
+151,CHE,Josh Acheampong,1,1,1,1,4
+144,CHE,Malo Gusto,1,1,1,1,4
+159,CHE,Moisés Caicedo,1,1,1,1,4
+40,CHE,Morgan Rogers,1,1,1,1,4
+156,CHE,Pedro Neto,1,1,1,1,4
+583,CHE,Pep Chavarria,1,1,1,1,4
+165,CHE,João Pedro,1,1,1,,3
+101,CHE,Jordan Henderson,0,1,1,,2
+149,CHE,Levi Colwill,0,1,,1,2
+200,CHE,Maxence Lacroix,1,0,1,,2
+161,CHE,Roméo Lavia,1,0,,1,2
+136,CHE,Danny Welbeck,0,0,,1,1
+157,CHE,Estêvão,0,,,,0
+152,CHE,Marco Palestra,0,,,,0
+557,CHE,Penders,,0,,,0
+568,CHE,Valentín Barco,0,,,,0
+145,CHE,Wesley Fofana,0,,,,0
+173,COV,Bobby Thomas,1,1,1,,3
+110,COV,Carl Rushworth,1,1,1,,3
+91,COV,Ethan Pinnock,1,1,1,,3
+183,COV,Jack Rudoni,1,1,1,,3
+175,COV,Milan van Ewijk,1,1,1,,3
+656,COV,Stephen Mfuni,1,1,1,,3
+185,COV,Tatsuhiro Sakamoto,1,1,1,,3
+188,COV,Victor Torp,1,1,1,,3
+182,COV,Aurèle Amenda,1,1,,,2
+194,COV,Brandon Thomas-Asante,1,1,,,2
+584,COV,Gustavo Hamer,1,1,,,2
+176,COV,Jay Dasilva,0,0,1,,1
+184,COV,Matt Grimes,0,,1,,1
+574,COV,Yirenkyi,,,1,,1
+623,COV,Bentley,,0,,,0
+186,COV,Ephron Mason-Clark,0,,,,0
+104,COV,Frank Onyeka,0,,,,0
+598,COV,Sidiki Cherif,0,0,,,0
+655,COV,Yann Gboho,0,0,,,0
+210,CRY,Adam Wharton,1,1,1,,3
+153,CRY,Axel Disasi,1,1,1,,3
+202,CRY,Chris Richards,1,1,1,,3
+214,CRY,Daichi Kamada,1,1,1,,3
+198,CRY,Dean Henderson,1,1,1,,3
+203,CRY,Jaydee Canvot,1,1,1,,3
+222,CRY,Jørgen Strand Larsen,1,1,1,,3
+204,CRY,Tyrick Mitchell,1,1,1,,3
+211,CRY,Yéremy Yeremy,1,1,1,,3
+588,CRY,Anan Khalaili,0,1,1,,2
+636,CRY,Darío Osorio,1,1,,,2
+207,CRY,Oscar Mingueza,1,,,,1
+635,CRY,Timber,,,1,,1
+199,CRY,Benitez,,0,,,0
+241,CRY,Dwight McNeil,0,0,,,0
+224,CRY,Eddie Nketiah,0,0,,,0
+42,CRY,Evann Guessand,0,,,,0
+213,CRY,Jefferson Lerma,0,0,,,0
+575,CRY,Takehiro Tomiyasu,0,,,,0
+212,CRY,Will Hughes,0,,,,0
+594,CRY,Zavier Gozo,0,,,,0
+239,EVE,James Garner,1,1,1,1,4
+229,EVE,James Tarkowski,1,1,1,1,4
+230,EVE,Jarrad Branthwaite,1,1,1,1,4
+236,EVE,Kiernan Dewsbury-Hall,1,1,1,1,4
+246,EVE,Merlin Röhl,1,1,1,1,4
+249,EVE,Thierno Barry,1,1,1,1,4
+245,EVE,Tyler Dibling,1,1,1,1,4
+233,EVE,Vitalii Mykolenko,1,1,1,1,4
+226,EVE,Jordan Pickford,1,1,,1,3
+242,EVE,Tyrique George,1,1,,1,3
+244,EVE,Harrison Armstrong,1,1,,,2
+247,EVE,Hayden Hackney,0,0,1,1,2
+232,EVE,Jake O'Brien,0,0,1,,1
+637,EVE,Ainsley Maitland-Niles,0,,,,0
+209,EVE,Brennan Johnson,0,0,,,0
+243,EVE,Carlos Alcaraz,0,,,,0
+228,EVE,King,,0,,,0
+231,EVE,Michael Keane,0,,,,0
+261,FUL,Alex Iwobi,1,1,1,,3
+254,FUL,Antonee Robinson,1,1,1,,3
+250,FUL,Bernd Leno,1,1,1,,3
+257,FUL,Calvin Bassey,1,1,1,,3
+640,FUL,David Affengruber,1,1,1,,3
+265,FUL,Sander Berge,1,1,1,,3
+579,FUL,Charles,,1,1,,2
+256,FUL,Kenny Tete,1,1,,,2
+625,FUL,Macaulay Zepa,1,1,,,2
+271,FUL,Rodrigo Muniz,1,1,,,2
+258,FUL,Timothy Castagne,0,1,1,,2
+264,FUL,Bobb,,,1,,1
+570,FUL,César Palacios,1,0,,,1
+569,FUL,Gonzalo,0,0,1,,1
+268,FUL,King,,,1,,1
+266,FUL,Tom Cairney,1,0,,,1
+270,FUL,Harrison Reed,0,,,,0
+638,FUL,Hugo Larsson,0,,,,0
+253,FUL,Joachim Andersen,0,,,,0
+255,FUL,Jorge Cuenca,0,,,,0
+673,FUL,Kaiser,,0,,,0
+263,FUL,Kevin,0,,,,0
+639,FUL,Ángel,0,,,,0
+277,HUL,John Egan,1,1,1,1,4
+571,HUL,Konstantinos Tzolakis,1,1,1,1,4
+289,HUL,Matt Crooks,1,1,1,1,4
+290,HUL,Regan Slater,1,1,1,1,4
+279,HUL,Semi Ajayi,1,1,1,1,4
+644,HUL,Sorba Thomas,1,1,1,1,4
+641,HUL,Ilyas Ansah,1,1,,1,3
+286,HUL,Mohamed Belloumi,1,1,,1,3
+576,HUL,Jens Hjertø-Dahl,1,0,,1,2
+585,HUL,Lucas Herrington,0,1,,1,2
+618,HUL,Mohamed-Ali Cho,0,1,,1,2
+586,HUL,Nobel Mendy,0,1,1,,2
+297,HUL,D. Gyabi,,,1,,1
+340,HUL,Joe Gelhardt,0,,1,,1
+288,HUL,K. Dowell,,,1,,1
+280,HUL,Lewie Coyle,1,,,,1
+285,HUL,Paddy McNair,0,0,1,,1
+282,HUL,Ryan Giles,1,,,,1
+274,HUL,Butland,,0,,,0
+645,HUL,Christos Mouzakitis,0,,,,0
+278,HUL,Hughes,,0,,,0
+642,HUL,Robinio Vaz,0,,,,0
+592,IPS,Abdoul Ouattara,1,1,1,1,4
+315,IPS,Abdul Fatawu,1,1,1,1,4
+300,IPS,Christian Walton,1,1,1,1,4
+304,IPS,Dara O'Shea,1,1,1,1,4
+259,IPS,Issa Diop,1,1,1,1,4
+305,IPS,Leif Davis,1,1,1,1,4
+267,IPS,Saša Lukić,1,1,1,1,4
+310,IPS,Azor Matusiwa,1,1,,1,3
+572,IPS,Florentino,0,1,1,1,3
+591,IPS,Julio Enciso,1,1,1,,3
+646,IPS,Zian Flemming,1,1,,1,3
+313,IPS,Jack Clarke,1,0,,1,2
+316,IPS,Emersonn,0,,1,,1
+619,IPS,Palacios,,,1,,1
+320,IPS,Chuba Akpom,0,,,,0
+303,IPS,Cédric Kipré,0,,,,0
+563,IPS,Daizen Maeda,0,0,,,0
+306,IPS,Jacob Greaves,0,0,,,0
+318,IPS,Jaden Philogene,0,,,,0
+564,IPS,Kjell Scherpen,0,0,,,0
+309,IPS,Marcelino Núñez,0,,,,0
+346,LEE,Dominic Calvert-Lewin,1,1,1,1,4
+338,LEE,Ethan Ampadu,1,1,1,1,4
+332,LEE,James Justin,1,1,1,1,4
+385,LEE,James Trafford,1,1,1,1,4
+330,LEE,Jayden Bogle,1,1,1,1,4
+599,LEE,Nico Elvedi,1,1,1,1,4
+345,LEE,Tanaka,1,1,1,1,4
+334,LEE,Tarik Muharemović,1,1,1,1,4
+336,LEE,Noah Okafor,1,0,1,1,3
+339,LEE,Sean Longstaff,1,1,1,,3
+331,LEE,Gabriel Gudmundsson,0,1,1,,2
+647,LEE,Melvin Bard,1,0,,1,2
+260,LEE,Wilson,,1,,1,2
+335,LEE,Anton Stach,0,,,,0
+343,LEE,Daniel James,0,,,,0
+344,LEE,Ilia Gruev,0,0,,,0
+327,LEE,Jaka Bijol,0,,,,0
+329,LEE,Joe Rodon,0,,,,0
+347,LEE,Lukas Nmecha,0,,,,0
+627,LEE,Zetterer,,0,,,0
+379,LIV,Alexander Isak,1,1,1,1,4
+372,LIV,Alexis Mac Allister,1,1,1,1,4
+350,LIV,Alisson Becker,1,1,1,1,4
+368,LIV,Dominik Szoboszlai,1,1,1,1,4
+366,LIV,Florian Wirtz,1,1,1,1,4
+362,LIV,Jeremy Jacquet,1,1,1,1,4
+359,LIV,Joe Gomez,1,1,1,,3
+580,LIV,Ronald Araujo,0,1,1,1,3
+375,LIV,Trey Nyoni,1,1,1,,3
+628,LIV,Bradley Barcola,1,0,,1,2
+367,LIV,Cody Gakpo,1,1,,,2
+357,LIV,Jeremie Frimpong,0,1,,1,2
+364,LIV,Kostas Tsimikas,1,,,1,2
+377,LIV,Victor Munoz,0,0,1,1,2
+378,LIV,J. McConnell,,,1,,1
+351,LIV,Mamardashvili,,0,,,0
+369,LIV,Rio Ngumoha,0,0,,,0
+356,LIV,Virgil,0,,,,0
+393,MCI,Abdukodir Khusanov,1,1,1,1,4
+616,MCI,Ayyoub Bouaddi,1,1,1,1,4
+481,MCI,Elliot Anderson,1,1,1,1,4
+411,MCI,Erling Haaland,1,1,1,1,4
+391,MCI,Joško Gvardiol,1,1,1,1,4
+400,MCI,Jérémy Doku,1,1,1,1,4
+388,MCI,Marc Guéhi,1,1,1,1,4
+390,MCI,Rúben,1,1,1,1,4
+397,MCI,Antoine Semenyo,0,1,1,,2
+155,MCI,Enzo,1,1,,,2
+587,MCI,G. Rulli,,,1,1,2
+384,MCI,Gianluigi Donnarumma,1,1,,,2
+237,MCI,Iliman Ndiaye,1,0,,1,2
+399,MCI,Rayan Cherki,0,0,1,1,2
+386,MCI,Bettinelli,,0,,,0
+389,MCI,Matheus N.,0,,,,0
+387,MCI,Nico O'Reilly,0,0,,,0
+398,MCI,Phil Foden,0,,,,0
+395,MCI,Rico Lewis,0,,,,0
+426,MUN,Bruno Fernandes,1,1,1,1,4
+427,MUN,Bryan Mbeumo,1,1,1,1,4
+418,MUN,Harry Maguire,1,1,1,1,4
+423,MUN,Luke Shaw,1,1,1,1,4
+429,MUN,Marcus Rashford,1,1,1,1,4
+430,MUN,Mason Mount,1,1,1,1,4
+412,MUN,Senne Lammens,1,1,1,1,4
+43,MUN,Youri Tielemans,1,1,1,1,4
+432,MUN,Kobbie Mainoo,1,1,1,,3
+422,MUN,Noussair Mazraoui,1,0,1,1,3
+162,MUN,Andrey Santos,0,1,,1,2
+417,MUN,Diogo Dalot,0,1,,1,2
+415,MUN,Patrick Dorgu,1,0,1,,2
+431,MUN,Amad,0,,,,0
+421,MUN,Ayden Heaven,0,0,,,0
+325,MUN,Darlow,,0,,,0
+440,MUN,Joshua Zirkzee,0,,,,0
+419,MUN,Lisandro Martinez,0,,,,0
+428,MUN,Matheus Cunha,0,,,,0
+416,MUN,Matthijs De Ligt,0,,,,0
+435,MUN,Shea Lacey,0,,,,0
+595,NEW,Amar Dedić,1,1,1,,3
+448,NEW,Dan Burn,1,1,1,,3
+453,NEW,Harvey Barnes,1,1,1,,3
+449,NEW,Lewis Hall,1,1,1,,3
+566,NEW,Lukás Horníček,1,1,1,,3
+457,NEW,Jacob Murphy,1,1,,,2
+456,NEW,Jacob Ramsey,1,1,,,2
+458,NEW,Joelinton,1,1,,,2
+459,NEW,Lewis Miley,1,1,,,2
+445,NEW,Malick Thiaw,1,,1,,2
+649,NEW,Matias Fernandez-Pardo,1,1,,,2
+405,NEW,Nico Gonzalez,0,1,1,,2
+460,NEW,Joe Willock,0,0,1,,1
+659,NEW,Miley,,,1,,1
+447,NEW,Sven Botman,0,,1,,1
+454,NEW,Anthony Elanga,0,0,,,0
+446,NEW,Fabian Schär,0,,,,0
+443,NEW,Gillespie,,0,,,0
+465,NEW,William Osula,0,0,,,0
+483,NFO,Dan Ndoye,1,1,1,,3
+201,NFO,Daniel Muñoz,1,1,1,,3
+167,NFO,Liam Delap,1,1,1,,3
+467,NFO,Matz Sels,1,1,1,,3
+480,NFO,Morgan Gibbs-White,1,1,1,,3
+472,NFO,Murillo,1,1,1,,3
+469,NFO,Neco Williams,1,1,1,,3
+567,NFO,Xaver Schlager,1,1,1,,3
+474,NFO,Jair Cunha,0,1,1,,2
+486,NFO,James McAtee,0,1,1,,2
+471,NFO,Nikola Milenković,1,0,1,,2
+581,NFO,Ousmane Diomande,1,1,,,2
+488,NFO,Ibrahim Sangaré,1,0,,,1
+590,NFO,Benda,,0,,,0
+482,NFO,Callum Hudson-Odoi,0,,,,0
+491,NFO,Igor Jesus,0,,,,0
+478,NFO,Luca Netz,0,0,,,0
+473,NFO,Ola Aina,0,,,,0
+489,NFO,Ryan Yates,0,,,,0
+614,SUN,Jules Ahoka,1,1,1,1,4
+501,SUN,Kevin Danso,1,1,1,1,4
+539,SUN,Luke O'Nien,1,1,1,1,4
+545,SUN,Noah Sadiki,1,1,1,1,4
+533,SUN,Nordi Mukiele,1,1,1,1,4
+536,SUN,Reinildo,1,1,1,1,4
+529,SUN,Robin Roefs,1,1,1,1,4
+534,SUN,Trai Hume,1,1,1,1,4
+543,SUN,Habib Diarra,1,1,,1,3
+553,SUN,Wilson Isidor,1,1,,1,3
+542,SUN,E.Le Fée,,0,1,,1
+550,SUN,Jocelin.T,,1,,,1
+650,SUN,Malick Fofana,0,,,1,1
+541,SUN,Meunier,,,1,,1
+668,SUN,Tymur Tutierov,1,0,,,1
+548,SUN,Chris Rigg,0,,,,0
+532,SUN,Daniel Ballard,0,0,,,0
+612,SUN,Dayann Methalie,0,,,,0
+531,SUN,Ellborg,,0,,,0
+535,SUN,Omar Alderete,0,,,,0
+496,TOT,Antonín Kinsky,1,1,1,1,4
+526,TOT,Dominic Solanke,1,1,1,1,4
+112,TOT,Jan Paul Van Hecke,1,1,1,1,4
+525,TOT,Mateus Fernandes,1,1,1,1,4
+503,TOT,Micky Van de Ven,1,1,1,1,4
+512,TOT,Mohammed Kudus,1,1,1,1,4
+499,TOT,Pedro Porro,1,1,1,1,4
+455,TOT,Sandro Tonali,1,1,1,1,4
+506,TOT,Destiny Udogie,0,1,1,1,3
+515,TOT,James Maddison,1,1,1,,3
+502,TOT,Andrew Robertson,1,0,1,,2
+604,TOT,Luca Williams-Barnett,0,1,,1,2
+520,TOT,Lucas Bergvall,0,,,1,1
+514,TOT,Mathys Tel,1,0,,,1
+522,TOT,Archie Gray,0,0,,,0
+519,TOT,Conor Gallagher,0,,,,0
+689,TOT,Knightbridge,,0,,,0
+498,TOT,Marcos Senesi,0,,,,0
+401,TOT,Omar Marmoush,0,,,,0
+516,TOT,Rodrigo Bentancur,0,,,,0
